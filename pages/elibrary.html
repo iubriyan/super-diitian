@@ -68,6 +68,13 @@
       background: #ffffff;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
+
+    .site-header__logo {
+      height: 65px !important;
+      max-height: none !important;
+      width: auto !important;
+      object-fit: contain;
+    }
   </style>
 </head>
 
@@ -196,47 +203,47 @@
             <span class="chapter-read-btn" style="color:#d97706;">Read &rarr;</span>
           </div>
 
-          <!-- Chapter 04 to 09 (Locked / Coming Soon) -->
+          <!-- Chapter 04 -->
           <div class="chapter-box-item"
-            style="background: #f8fafc; border: 1.5px solid #e2e8f0; opacity: 0.75; cursor: not-allowed;">
+            onclick="loadInlineReader('https://drive.google.com/file/d/1UZO8fPd55DQg-Y1s8TRYF_VzBAIoXOFE/view', 'Chapter 4: Control Structures')"
+            style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border: 1.5px solid #fbcfe8;">
             <div style="display: flex; align-items: center; gap: 12px; overflow: hidden;">
               <div
-                style="font-size: 20px; background: #f1f5f9; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
-                🔒</div>
+                style="font-size: 22px; background: #ffffff; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; box-shadow: 0 4px 10px rgba(236,72,153,0.15);">
+                📄</div>
               <div style="overflow: hidden;">
                 <h5
-                  style="margin: 0 0 2px 0; font-size: 0.92rem; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  style="margin: 0 0 2px 0; font-size: 0.92rem; font-weight: 700; color: #831843; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   Chapter 04</h5>
                 <span
-                  style="font-size: 0.75rem; color: #64748b; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Control
+                  style="font-size: 0.75rem; color: #db2777; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Control
                   Structures</span>
               </div>
             </div>
-            <span
-              style="background: #e2e8f0; color: #64748b; padding: 5px 10px; border-radius: 8px; font-weight: 700; font-size: 0.75rem; white-space: nowrap;">Coming
-              Soon</span>
+            <span class="chapter-read-btn" style="color:#db2777;">Read &rarr;</span>
           </div>
 
+          <!-- Chapter 05 -->
           <div class="chapter-box-item"
-            style="background: #f8fafc; border: 1.5px solid #e2e8f0; opacity: 0.75; cursor: not-allowed;">
+            onclick="loadInlineReader('https://drive.google.com/file/d/1rUF2MMGKQkng5vTqJJVunvjE1pj86ZvW/view', 'Chapter 5: Arrays and Pointers')"
+            style="background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border: 1.5px solid #a5f3fc;">
             <div style="display: flex; align-items: center; gap: 12px; overflow: hidden;">
               <div
-                style="font-size: 20px; background: #f1f5f9; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
-                🔒</div>
+                style="font-size: 22px; background: #ffffff; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; box-shadow: 0 4px 10px rgba(6,182,212,0.15);">
+                📄</div>
               <div style="overflow: hidden;">
                 <h5
-                  style="margin: 0 0 2px 0; font-size: 0.92rem; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  style="margin: 0 0 2px 0; font-size: 0.92rem; font-weight: 700; color: #164e63; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                   Chapter 05</h5>
                 <span
-                  style="font-size: 0.75rem; color: #64748b; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Arrays
+                  style="font-size: 0.75rem; color: #0891b2; font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Arrays
                   and Pointers</span>
               </div>
             </div>
-            <span
-              style="background: #e2e8f0; color: #64748b; padding: 5px 10px; border-radius: 8px; font-weight: 700; font-size: 0.75rem; white-space: nowrap;">Coming
-              Soon</span>
+            <span class="chapter-read-btn" style="color:#0891b2;">Read &rarr;</span>
           </div>
 
+          <!-- Chapter 06 to 09 (Locked / Coming Soon) -->
           <div class="chapter-box-item"
             style="background: #f8fafc; border: 1.5px solid #e2e8f0; opacity: 0.75; cursor: not-allowed;">
             <div style="display: flex; align-items: center; gap: 12px; overflow: hidden;">
@@ -361,7 +368,7 @@
       if (localStorage.getItem('super_diitian_elib_verified') === 'true' || localStorage.getItem('super_diitian_elib_time')) {
         localStorage.setItem('super_diitian_elib_time', new Date().getTime().toString());
       }
-    }, 30000); // প্রতি ৩০ সেকেন্ড পর পর সময় সতেজ রাখবে যাতে সাইটে থাকাকালীন লক না হয়
+    }, 30000);
   </script>
 
   <script src="../js/elibrary.js"></script>
