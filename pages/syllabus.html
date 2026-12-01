@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSE Syllabus — Super DIITian</title>
+  <title>CSE Syllabus Archive — Super DIITian</title>
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/chatbot.css">
@@ -14,9 +14,6 @@
     href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <!-- PDF.js Library for smooth mobile & desktop PDF rendering -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
   <style>
     .site-header__logo {
       height: 65px !important;
@@ -25,70 +22,143 @@
       object-fit: contain;
     }
 
-    .syllabus-header-box {
-      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-      border: 1.5px solid #ddd6fe;
-      border-radius: 20px;
-      padding: 20px;
+    .syllabus-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f5f3ff 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 22px;
       margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
-    .syllabus-header-box h2 {
-      margin: 0 0 6px 0;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #4c1d95;
+    .syllabus-banner__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .syllabus-header-box p {
+    .syllabus-banner__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.22);
+    }
+
+    .syllabus-banner__title {
       margin: 0;
-      font-size: 0.88rem;
-      color: #5b21b6;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .syllabus-banner__pill {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .syllabus-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px;
     }
 
     .syllabus-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #dbeafe;
+      background: linear-gradient(165deg, #ffffff 0%, var(--accent-soft) 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 22px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .syllabus-card:hover {
       transform: translateY(-3px);
-      border-color: #c4b5fd;
-      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.1);
+      border-color: var(--accent);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    /* হোমপেজের প্যাস্টেল ও ভাইব্র্যান্ট কালার টোন অনুযায়ী কার্ড থিমসমূহ */
+    .syl-theme--blue {
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #dbeafe;
+    }
+
+    .syl-theme--green {
+      --accent: #16a34a;
+      --accent-soft: #f0fdf4;
+      --accent-border: #dcfce7;
+    }
+
+    .syl-theme--amber {
+      --accent: #d97706;
+      --accent-soft: #fefce8;
+      --accent-border: #fef08a;
+    }
+
+    .syl-theme--purple {
+      --accent: #7c3aed;
+      --accent-soft: #faf5ff;
+      --accent-border: #f3e8ff;
+    }
+
+    .syl-theme--teal {
+      --accent: #0891b2;
+      --accent-soft: #ecfeff;
+      --accent-border: #cffafe;
+    }
+
+    .syl-theme--slate {
+      --accent: #334155;
+      --accent-soft: #f8fafc;
+      --accent-border: #e2e8f0;
     }
 
     .syllabus-card__top {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .syllabus-badge {
-      min-width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    .syllabus-sem-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent);
       color: #ffffff;
+      font-size: 0.84rem;
       font-weight: 800;
-      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
     }
 
     .syllabus-card__title {
@@ -102,135 +172,61 @@
       margin: 0;
       font-size: 0.8rem;
       color: #64748b;
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .syllabus-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 4px;
     }
 
-    .btn-view-pdf,
-    .btn-download-pdf {
-      flex: 1;
-      text-align: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+    .syl-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-    }
-
-    .btn-view-pdf {
-      background: #f3e8ff;
-      color: #6d28d9;
-    }
-
-    .btn-view-pdf:hover {
-      background: #e9d5ff;
-    }
-
-    .btn-download-pdf {
-      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
-    }
-
-    .btn-download-pdf:hover {
-      opacity: 0.94;
-    }
-
-    .syllabus-status-pill {
-      display: inline-block;
-      font-size: 0.72rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #15803d;
-      margin-bottom: 6px;
-    }
-
-    #syllabusViewerSection {
-      display: none;
-      margin-top: 8px;
-    }
-
-    .viewer-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .viewer-topbar h4 {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .viewer-topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .viewer-close-btn {
-      background: #ef4444;
-      color: #ffffff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.8rem;
+      text-decoration: none;
       cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
-    .pdf-pages-container {
-      width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: #e2e8f0;
-      border-radius: 16px;
-      padding: 14px;
-      box-sizing: border-box;
-      border: 1.5px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .pdf-page-canvas {
-      width: 100% !important;
-      max-width: 820px;
-      height: auto !important;
+    .syl-btn--view {
       background: #ffffff;
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-      display: block;
+      color: var(--accent);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
-    .pdf-loading-msg {
-      padding: 28px 16px;
-      text-align: center;
-      font-weight: 700;
-      color: #334155;
-      font-size: 0.92rem;
+    .syl-btn--view:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .syl-btn--download {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .syl-btn--download:hover {
+      filter: brightness(0.94);
+    }
+
+    @media (max-width: 600px) {
+      .syllabus-banner__pill {
+        display: none;
+      }
+
+      .syllabus-banner__title {
+        font-size: 1.1rem;
+      }
     }
   </style>
 </head>
@@ -239,7 +235,7 @@
 
   <header class="site-header">
     <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;"
-      title="হোমপেজে ফিরে যান">
+      title="Dashboard">
       <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Super DIITian logo">
     </div>
   </header>
@@ -250,32 +246,21 @@
     </button>
 
     <div class="hub-panel">
-      <div id="syllabusListSection">
-        <div class="syllabus-header-box">
-          <h2>📘 CSE Syllabus Archive</h2>
-          <p>DIIT B.Sc. in CSE প্রোগ্রামের ১ম থেকে ৮ম সেমিস্টারের সিলেবাস এখান থেকে দেখো এবং প্রয়োজনমতো PDF ডাউনলোড করো।</p>
-        </div>
-
-        <div class="syllabus-grid" id="syllabusGrid"></div>
-      </div>
-
-      <div id="syllabusViewerSection">
-        <div class="viewer-topbar">
-          <h4 id="activeSyllabusTitle">Syllabus Viewer</h4>
-          <div class="viewer-topbar-actions">
-            <a id="activeSyllabusDownload" href="#" download class="btn-download-pdf" style="padding: 7px 14px; font-size: 0.8rem;">
-              ⬇ Download PDF
-            </a>
-            <button type="button" class="viewer-close-btn" onclick="closeSyllabusViewer()">
-              &times; Close
-            </button>
+      <div class="syllabus-banner">
+        <div class="syllabus-banner__left">
+          <div class="syllabus-banner__icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
           </div>
+          <h1 class="syllabus-banner__title">CSE Syllabus Archive</h1>
         </div>
-
-        <div id="pdfPagesContainer" class="pdf-pages-container">
-          <div id="pdfStatusText" class="pdf-loading-msg">PDF লোড হচ্ছে...</div>
-        </div>
+        <span class="syllabus-banner__pill">Semesters 1–8</span>
       </div>
+
+      <div class="syllabus-grid" id="syllabusGrid"></div>
     </div>
   </div>
 
@@ -291,15 +276,13 @@
   </footer>
 
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
     const SYLLABUS_ITEMS = [
       {
         sem: "1st",
         title: "1st Semester Syllabus",
         subtitle: "1st Year 1st Semester Courses & Labs",
         pdfUrl: "../syllabus/1st_semester.pdf",
+        theme: "syl-theme--blue",
         available: true
       },
       {
@@ -307,6 +290,7 @@
         title: "2nd Semester Syllabus",
         subtitle: "1st Year 2nd Semester Courses & Labs",
         pdfUrl: "../syllabus/2nd_semester.pdf",
+        theme: "syl-theme--green",
         available: true
       },
       {
@@ -314,6 +298,7 @@
         title: "3rd Semester Syllabus",
         subtitle: "2nd Year 1st Semester Courses & Labs",
         pdfUrl: "../syllabus/3rd_semester.pdf",
+        theme: "syl-theme--amber",
         available: true
       },
       {
@@ -321,6 +306,7 @@
         title: "4th Semester Syllabus",
         subtitle: "2nd Year 2nd Semester Courses & Labs",
         pdfUrl: "../syllabus/4th_semester.pdf",
+        theme: "syl-theme--purple",
         available: true
       },
       {
@@ -328,6 +314,7 @@
         title: "5th Semester Syllabus",
         subtitle: "3rd Year 1st Semester Courses & Labs",
         pdfUrl: "../syllabus/5th_semester.pdf",
+        theme: "syl-theme--teal",
         available: true
       },
       {
@@ -335,6 +322,7 @@
         title: "6th Semester Syllabus",
         subtitle: "3rd Year 2nd Semester Courses & Labs",
         pdfUrl: "../syllabus/6th_semester.pdf",
+        theme: "syl-theme--slate",
         available: true
       },
       {
@@ -342,6 +330,7 @@
         title: "7th Semester Syllabus",
         subtitle: "4th Year 1st Semester Courses & Labs",
         pdfUrl: "../syllabus/7th_semester.pdf",
+        theme: "syl-theme--blue",
         available: true
       },
       {
@@ -349,28 +338,45 @@
         title: "8th Semester Syllabus",
         subtitle: "4th Year 2nd Semester Courses & Project",
         pdfUrl: "../syllabus/8th_semester.pdf",
+        theme: "syl-theme--green",
         available: true
       }
     ];
+
+    const VIEW_ICON = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+
+    const DL_ICON = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    `;
 
     function renderSyllabusCards() {
       const grid = document.getElementById("syllabusGrid");
       if (!grid) return;
 
-      grid.innerHTML = SYLLABUS_ITEMS.map((item, idx) => {
+      grid.innerHTML = SYLLABUS_ITEMS.map((item) => {
         if (!item.available) {
           return `
-            <div class="syllabus-card" style="opacity: 0.78;">
+            <div class="syllabus-card ${item.theme}" style="opacity: 0.72;">
               <div class="syllabus-card__top">
-                <div class="syllabus-badge">${item.sem}</div>
+                <div class="syllabus-sem-badge">${item.sem}</div>
                 <div>
-                  <span class="syllabus-status-pill" style="background:#f1f5f9;color:#64748b;">Upcoming</span>
-                  <h4 class="syllabus-card__title">${item.title}</h4>
+                  <h2 class="syllabus-card__title">${item.title}</h2>
                   <p class="syllabus-card__sub">${item.subtitle}</p>
                 </div>
               </div>
-              <div class="syllabus-actions">
-                <button type="button" class="btn-view-pdf" disabled style="opacity: 0.6; cursor: not-allowed;">
+              <div class="syllabus-actions" style="grid-template-columns: 1fr;">
+                <button type="button" class="syl-btn syl-btn--view" disabled style="opacity: 0.6; cursor: not-allowed;">
                   PDF Soon
                 </button>
               </div>
@@ -379,92 +385,27 @@
         }
 
         return `
-          <div class="syllabus-card">
+          <div class="syllabus-card ${item.theme}">
             <div class="syllabus-card__top">
-              <div class="syllabus-badge">${item.sem}</div>
+              <div class="syllabus-sem-badge">${item.sem}</div>
               <div>
-                <span class="syllabus-status-pill">Available PDF</span>
-                <h4 class="syllabus-card__title">${item.title}</h4>
+                <h2 class="syllabus-card__title">${item.title}</h2>
                 <p class="syllabus-card__sub">${item.subtitle}</p>
               </div>
             </div>
             <div class="syllabus-actions">
-              <button type="button" class="btn-view-pdf" onclick="openSyllabusViewer(${idx})">
-                👁 View
-              </button>
-              <a href="${item.pdfUrl}" download class="btn-download-pdf">
-                ⬇ Download
+              <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="syl-btn syl-btn--view">
+                ${VIEW_ICON}
+                <span>View</span>
+              </a>
+              <a href="${item.pdfUrl}" download class="syl-btn syl-btn--download">
+                ${DL_ICON}
+                <span>Download</span>
               </a>
             </div>
           </div>
         `;
       }).join("");
-    }
-
-    async function renderPdfPages(pdfUrl) {
-      const container = document.getElementById("pdfPagesContainer");
-      container.innerHTML = `<div class="pdf-loading-msg">📄 সিলেবাস প্রিভিউ লোড হচ্ছে...</div>`;
-
-      try {
-        const loadingTask = pdfjsLib.getDocument(pdfUrl);
-        const pdf = await loadingTask.promise;
-        container.innerHTML = "";
-
-        const scale = window.innerWidth <= 768 ? 1.3 : 1.5;
-
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const page = await pdf.getPage(pageNum);
-          const viewport = page.getViewport({ scale });
-
-          const canvas = document.createElement("canvas");
-          canvas.className = "pdf-page-canvas";
-          const context = canvas.getContext("2d");
-          canvas.height = viewport.height;
-          canvas.width = viewport.width;
-
-          container.appendChild(canvas);
-
-          await page.render({
-            canvasContext: context,
-            viewport: viewport
-          }).promise;
-        }
-      } catch (err) {
-        container.innerHTML = `
-          <div class="pdf-loading-msg">
-            প্রিভিউ লোড করা যায়নি। অনুগ্রহ করে <strong>Download PDF</strong> বাটনে ক্লিক করে ফাইলটি দেখো।
-          </div>
-        `;
-      }
-    }
-
-    function openSyllabusViewer(index) {
-      const item = SYLLABUS_ITEMS[index];
-      if (!item || !item.available) return;
-
-      const listSec = document.getElementById("syllabusListSection");
-      const viewerSec = document.getElementById("syllabusViewerSection");
-      const titleEl = document.getElementById("activeSyllabusTitle");
-      const dlLink = document.getElementById("activeSyllabusDownload");
-
-      titleEl.textContent = item.title;
-      dlLink.href = item.pdfUrl;
-
-      listSec.style.display = "none";
-      viewerSec.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      renderPdfPages(item.pdfUrl);
-    }
-
-    function closeSyllabusViewer() {
-      const listSec = document.getElementById("syllabusListSection");
-      const viewerSec = document.getElementById("syllabusViewerSection");
-      const container = document.getElementById("pdfPagesContainer");
-
-      container.innerHTML = "";
-      viewerSec.style.display = "none";
-      listSec.style.display = "block";
     }
 
     renderSyllabusCards();
