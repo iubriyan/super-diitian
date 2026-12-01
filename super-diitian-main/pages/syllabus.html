@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE Syllabus — Super DIITian</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    .site-header__logo {
+      height: 65px !important;
+      max-height: none !important;
+      width: auto !important;
+      object-fit: contain;
+    }
+
+    .syllabus-header-box {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 1.5px solid #ddd6fe;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .syllabus-header-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .syllabus-header-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #5b21b6;
+    }
+
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .syllabus-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .syllabus-card:hover {
+      transform: translateY(-3px);
+      border-color: #c4b5fd;
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.1);
+    }
+
+    .syllabus-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .syllabus-badge {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
+    }
+
+    .syllabus-card__title {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .syllabus-card__sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .syllabus-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-view-pdf,
+    .btn-download-pdf {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-view-pdf {
+      background: #f3e8ff;
+      color: #6d28d9;
+    }
+
+    .btn-view-pdf:hover {
+      background: #e9d5ff;
+    }
+
+    .btn-download-pdf {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
+    }
+
+    .btn-download-pdf:hover {
+      opacity: 0.94;
+    }
+
+    .syllabus-status-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .syllabus-status-pill--active {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    #syllabusViewerSection {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .viewer-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-topbar h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .viewer-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewer-close-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .viewer-frame-wrap {
+      width: 100%;
+      height: 82vh;
+      min-height: 480px;
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .viewer-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;"
+      title="হোমপেজে ফিরে যান">
+      <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Super DIITian logo">
+    </div>
+  </header>
+
+  <div class="hub-container">
+    <button type="button" class="hub-back-btn" onclick="window.location.href='../index.html'">
+      &larr; Back to Dashboard
+    </button>
+
+    <div class="hub-panel">
+      <div id="syllabusListSection">
+        <div class="syllabus-header-box">
+          <h2>📘 CSE Syllabus Archive</h2>
+          <p>DIIT B.Sc. in CSE প্রোগ্রামের সব সেমিস্টারের সিলেবাস এখান থেকে দেখো এবং প্রয়োজনমতো PDF ডাউনলোড করো।</p>
+        </div>
+
+        <div class="syllabus-grid" id="syllabusGrid"></div>
+      </div>
+
+      <div id="syllabusViewerSection">
+        <div class="viewer-topbar">
+          <h4 id="activeSyllabusTitle">Syllabus Viewer</h4>
+          <div class="viewer-topbar-actions">
+            <a id="activeSyllabusDownload" href="#" download class="btn-download-pdf" style="padding: 7px 14px; font-size: 0.8rem;">
+              ⬇ Download PDF
+            </a>
+            <button type="button" class="viewer-close-btn" onclick="closeSyllabusViewer()">
+              &times; Close
+            </button>
+          </div>
+        </div>
+
+        <div class="viewer-frame-wrap">
+          <iframe id="syllabusFrame" src="" title="Syllabus PDF Viewer"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Built for <strong>DIIT CSE 26th Batch</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 Super DIITian. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // এখানে তোমার প্রতিটি সেমিস্টারের আসল PDF ফাইলের লিংক/পাথ বসাও
+    // উদাহরণ: '../syllabus/1st-semester.pdf' অথবা গুগল ড্রাইভ/ডিরেক্ট লিংক
+    const SYLLABUS_ITEMS = [
+      {
+        sem: "1st",
+        title: "1st Semester Syllabus",
+        subtitle: "SPL, EEC, English, Math & Foundation Courses",
+        pdfUrl: "../syllabus/semester-1.pdf",
+        available: true
+      },
+      {
+        sem: "2nd",
+        title: "2nd Semester Syllabus",
+        subtitle: "Discrete Math, Data Structures & Core CSE",
+        pdfUrl: "../syllabus/semester-2.pdf",
+        available: false
+      },
+      {
+        sem: "3rd",
+        title: "3rd Semester Syllabus",
+        subtitle: "Algorithms, OOP, Digital Logic & More",
+        pdfUrl: "../syllabus/semester-3.pdf",
+        available: false
+      },
+      {
+        sem: "4th",
+        title: "4th Semester Syllabus",
+        subtitle: "DBMS, Computer Architecture & Lab Courses",
+        pdfUrl: "../syllabus/semester-4.pdf",
+        available: false
+      },
+      {
+        sem: "5th",
+        title: "5th Semester Syllabus",
+        subtitle: "Operating Systems, Networking & Software Eng.",
+        pdfUrl: "../syllabus/semester-5.pdf",
+        available: false
+      },
+      {
+        sem: "6th–8th",
+        title: "6th to 8th Semester Syllabus",
+        subtitle: "Electives, AI/ML, Capstone Project & Thesis",
+        pdfUrl: "../syllabus/semester-6-8.pdf",
+        available: false
+      }
+    ];
+
+    function renderSyllabusCards() {
+      const grid = document.getElementById("syllabusGrid");
+      if (!grid) return;
+
+      grid.innerHTML = SYLLABUS_ITEMS.map((item, idx) => {
+        if (!item.available) {
+          return `
+            <div class="syllabus-card" style="opacity: 0.78;">
+              <div class="syllabus-card__top">
+                <div class="syllabus-badge">${item.sem}</div>
+                <div>
+                  <span class="syllabus-status-pill">Upcoming</span>
+                  <h4 class="syllabus-card__title">${item.title}</h4>
+                  <p class="syllabus-card__sub">${item.subtitle}</p>
+                </div>
+              </div>
+              <div class="syllabus-actions">
+                <button type="button" class="btn-view-pdf" disabled style="opacity: 0.6; cursor: not-allowed;">
+                  PDF Soon
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="syllabus-card">
+            <div class="syllabus-card__top">
+              <div class="syllabus-badge">${item.sem}</div>
+              <div>
+                <span class="syllabus-status-pill syllabus-status-pill--active">Available PDF</span>
+                <h4 class="syllabus-card__title">${item.title}</h4>
+                <p class="syllabus-card__sub">${item.subtitle}</p>
+              </div>
+            </div>
+            <div class="syllabus-actions">
+              <button type="button" class="btn-view-pdf" onclick="openSyllabusViewer(${idx})">
+                👁 View
+              </button>
+              <a href="${item.pdfUrl}" download class="btn-download-pdf">
+                ⬇ Download
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSyllabusViewer(index) {
+      const item = SYLLABUS_ITEMS[index];
+      if (!item || !item.available) return;
+
+      const listSec = document.getElementById("syllabusListSection");
+      const viewerSec = document.getElementById("syllabusViewerSection");
+      const titleEl = document.getElementById("activeSyllabusTitle");
+      const dlLink = document.getElementById("activeSyllabusDownload");
+      const frame = document.getElementById("syllabusFrame");
+
+      titleEl.textContent = item.title;
+      dlLink.href = item.pdfUrl;
+
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile && !item.pdfUrl.startsWith("http")) {
+        const publicUrl = "https://super-diitian.vercel.app/" + item.pdfUrl.replace(/^\.\.\//, "");
+        frame.src = `https://docs.google.com/gview?url=${encodeURIComponent(publicUrl)}&embedded=true`;
+      } else {
+        frame.src = item.pdfUrl;
+      }
+
+      listSec.style.display = "none";
+      viewerSec.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeSyllabusViewer() {
+      const listSec = document.getElementById("syllabusListSection");
+      const viewerSec = document.getElementById("syllabusViewerSection");
+      const frame = document.getElementById("syllabusFrame");
+
+      frame.src = "";
+      viewerSec.style.display = "none";
+      listSec.style.display = "block";
+    }
+
+    renderSyllabusCards();
+  </script>
+
+</body>
+
+</html>
