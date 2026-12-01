@@ -98,7 +98,31 @@ const STUDENTS_LIST = [
   { roll: "260074", name: "S.N. OMI" },
   { roll: "260075", name: "SALSABILA NAHIN AFNAN" },
   { roll: "260076", name: "MD. EFAZ BHUIYAN" },
-  { roll: "260077", name: "MST. LOTA MONY" }
+  { roll: "260077", name: "MST. LOTA MONY" },
+  { roll: "260078", name: "MOHAMMAD ARMAN AZIZ" },
+  { roll: "260079", name: "IRINA ISLAM KUMKUM" },
+  { roll: "260080", name: "ANAN AKTER ACHOL" },
+  { roll: "260081", name: "MD. KHAIRUL AMIN" },
+  { roll: "260082", name: "MD. NAZMUL HOSSAIN SHEHAB" },
+  { roll: "260083", name: "KHALED MASUD JIHAD" },
+  { roll: "260084", name: "MD MAHIDE HASAN PULOK" },
+  { roll: "260085", name: "AMDAD HOSSAIN" },
+  { roll: "260086", name: "SHORIF MAHMUD" },
+  { roll: "260088", name: "MD. SHOAIB" },
+  { roll: "260090", name: "MAHMUDUL HASAN MARUF" },
+  { roll: "260091", name: "NAJMOON NAHAR" },
+  { roll: "260092", name: "AFIA TASNIM ORIN" },
+  { roll: "260093", name: "ASMA AKTER POLY" },
+  { roll: "260094", name: "MD. ANJUM SARWAR NAFIZ" },
+  { roll: "260095", name: "S.M. SIAM HOSSAIN" },
+  { roll: "260096", name: "MD. ISTIAK ALAM SARKER" },
+  { roll: "260097", name: "MST AFSANA AKTER MITHILA" },
+  { roll: "260098", name: "NAZMUL HASAN" },
+  { roll: "260099", name: "FARHANA KANIZ SHILA" },
+  { roll: "260100", name: "MUSHFIQUR RAHMAN APURBO" },
+  { roll: "260101", name: "JANNATUL FERDOUS MIM" },
+  { roll: "260102", name: "HABIBA AKTER ARTHI" },
+  { roll: "260103", name: "TANVIR AHMED KHALID" }
 ];
 
 window.renderStudentCards = function(list = STUDENTS_LIST) {
