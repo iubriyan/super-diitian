@@ -7,6 +7,7 @@
   <title>CSE Syllabus — Super DIITian</title>
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -150,14 +151,9 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #64748b;
-      margin-bottom: 6px;
-    }
-
-    .syllabus-status-pill--active {
       background: #dcfce7;
       color: #15803d;
+      margin-bottom: 6px;
     }
 
     #syllabusViewerSection {
@@ -237,7 +233,7 @@
       <div id="syllabusListSection">
         <div class="syllabus-header-box">
           <h2>📘 CSE Syllabus Archive</h2>
-          <p>DIIT B.Sc. in CSE প্রোগ্রামের সব সেমিস্টারের সিলেবাস এখান থেকে দেখো এবং প্রয়োজনমতো PDF ডাউনলোড করো।</p>
+          <p>DIIT B.Sc. in CSE প্রোগ্রামের ১ম থেকে ৮ম সেমিস্টারের সিলেবাস এখান থেকে দেখো এবং প্রয়োজনমতো PDF ডাউনলোড করো।</p>
         </div>
 
         <div class="syllabus-grid" id="syllabusGrid"></div>
@@ -275,50 +271,62 @@
   </footer>
 
   <script>
-    // এখানে তোমার প্রতিটি সেমিস্টারের আসল PDF ফাইলের লিংক/পাথ বসাও
-    // উদাহরণ: '../syllabus/1st-semester.pdf' অথবা গুগল ড্রাইভ/ডিরেক্ট লিংক
     const SYLLABUS_ITEMS = [
       {
         sem: "1st",
         title: "1st Semester Syllabus",
-        subtitle: "SPL, EEC, English, Math & Foundation Courses",
-        pdfUrl: "../syllabus/semester-1.pdf",
+        subtitle: "1st Year 1st Semester Courses & Labs",
+        pdfUrl: "../syllabus/1st_semester.pdf",
         available: true
       },
       {
         sem: "2nd",
         title: "2nd Semester Syllabus",
-        subtitle: "Discrete Math, Data Structures & Core CSE",
-        pdfUrl: "../syllabus/semester-2.pdf",
-        available: false
+        subtitle: "1st Year 2nd Semester Courses & Labs",
+        pdfUrl: "../syllabus/2nd_semester.pdf",
+        available: true
       },
       {
         sem: "3rd",
         title: "3rd Semester Syllabus",
-        subtitle: "Algorithms, OOP, Digital Logic & More",
-        pdfUrl: "../syllabus/semester-3.pdf",
-        available: false
+        subtitle: "2nd Year 1st Semester Courses & Labs",
+        pdfUrl: "../syllabus/3rd_semester.pdf",
+        available: true
       },
       {
         sem: "4th",
         title: "4th Semester Syllabus",
-        subtitle: "DBMS, Computer Architecture & Lab Courses",
-        pdfUrl: "../syllabus/semester-4.pdf",
-        available: false
+        subtitle: "2nd Year 2nd Semester Courses & Labs",
+        pdfUrl: "../syllabus/4th_semester.pdf",
+        available: true
       },
       {
         sem: "5th",
         title: "5th Semester Syllabus",
-        subtitle: "Operating Systems, Networking & Software Eng.",
-        pdfUrl: "../syllabus/semester-5.pdf",
-        available: false
+        subtitle: "3rd Year 1st Semester Courses & Labs",
+        pdfUrl: "../syllabus/5th_semester.pdf",
+        available: true
       },
       {
-        sem: "6th–8th",
-        title: "6th to 8th Semester Syllabus",
-        subtitle: "Electives, AI/ML, Capstone Project & Thesis",
-        pdfUrl: "../syllabus/semester-6-8.pdf",
-        available: false
+        sem: "6th",
+        title: "6th Semester Syllabus",
+        subtitle: "3rd Year 2nd Semester Courses & Labs",
+        pdfUrl: "../syllabus/6th_semester.pdf",
+        available: true
+      },
+      {
+        sem: "7th",
+        title: "7th Semester Syllabus",
+        subtitle: "4th Year 1st Semester Courses & Labs",
+        pdfUrl: "../syllabus/7th_semester.pdf",
+        available: true
+      },
+      {
+        sem: "8th",
+        title: "8th Semester Syllabus",
+        subtitle: "4th Year 2nd Semester Courses & Project",
+        pdfUrl: "../syllabus/8th_semester.pdf",
+        available: true
       }
     ];
 
@@ -333,7 +341,7 @@
               <div class="syllabus-card__top">
                 <div class="syllabus-badge">${item.sem}</div>
                 <div>
-                  <span class="syllabus-status-pill">Upcoming</span>
+                  <span class="syllabus-status-pill" style="background:#f1f5f9;color:#64748b;">Upcoming</span>
                   <h4 class="syllabus-card__title">${item.title}</h4>
                   <p class="syllabus-card__sub">${item.subtitle}</p>
                 </div>
@@ -352,7 +360,7 @@
             <div class="syllabus-card__top">
               <div class="syllabus-badge">${item.sem}</div>
               <div>
-                <span class="syllabus-status-pill syllabus-status-pill--active">Available PDF</span>
+                <span class="syllabus-status-pill">Available PDF</span>
                 <h4 class="syllabus-card__title">${item.title}</h4>
                 <p class="syllabus-card__sub">${item.subtitle}</p>
               </div>
