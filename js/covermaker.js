@@ -756,39 +756,22 @@ function applyGuessedStudentAndSubject(student, subjectKey) {
   scheduleRender();
 }
 
-function runAiCoverGeneration() {
-  if (!aiGuessedStudent) return;
-
-  const subjectSelect = document.getElementById('aiSubjectSelect');
-  const chosenSubject = subjectSelect ? subjectSelect.value : 'spl';
-
-  document.getElementById('aiInputStage').style.display = 'none';
-  document.getElementById('aiGuessLoadingStage').style.display = 'none';
-  document.getElementById('aiConfirmStage').style.display = 'none';
-  document.getElementById('aiGeneratingStage').style.display = 'block';
-
-  const statusText = document.getElementById('aiGeneratingText');
-  if (statusText) {
-    statusText.textContent = `Generating cover for ${formatStudentName(aiGuessedStudent.name)}...`;
-  }
-
-  aiGenerationTimer = setTimeout(() => {
-    applyGuessedStudentAndSubject(aiGuessedStudent, chosenSubject);
-    closeAiCoverAssistant();
-  }, 2400);
-  function scrollToPreviewAfterGenerate() {
+function scrollToPreviewAfterGenerate() {
   const previewTarget =
     document.querySelector('.preview-panel') ||
     document.getElementById('previewCanvas');
 
   if (!previewTarget) return;
 
-  requestAnimationFrame(() => {
-    previewTarget.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+  setTimeout(() => {
+    const rect = previewTarget.getBoundingClientRect();
+    const targetY = Math.max(0, window.scrollY + rect.top - 16);
+
+    window.scrollTo({
+      top: targetY,
+      behavior: 'smooth'
     });
-  });
+  }, 150);
 }
 
 function runAiCoverGeneration() {
@@ -812,7 +795,6 @@ function runAiCoverGeneration() {
     closeAiCoverAssistant();
     scrollToPreviewAfterGenerate();
   }, 2400);
-}
 }
 
 const bkashModal = document.getElementById("bkash-modal");
