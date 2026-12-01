@@ -28,6 +28,10 @@
     {
       "src": "data/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "syllabus/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -54,6 +58,10 @@
     {
       "src": "/data/(.*)",
       "dest": "/data/$1"
+    },
+    {
+      "src": "/syllabus/(.*)",
+      "dest": "/syllabus/$1"
     },
     {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|json|pdf|woff|woff2|ttf))",
