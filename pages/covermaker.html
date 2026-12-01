@@ -9,9 +9,364 @@
   <link rel="stylesheet" href="../css/chatbot.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body, h1, h2, h3, h4, h5, h6, span, p, a {
+    body, h1, h2, h3, h4, h5, h6, span, p, a, select, input, button {
       font-family: 'Plus Jakarta Sans', sans-serif !important;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cover-top-bar .hub-back-btn {
+      margin-bottom: 0;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+
+    .ai-generate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+      background-size: 180% 180%;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16), 0 10px 22px rgba(99, 102, 241, 0.32);
+      animation: aiBtnGlow 2.4s ease-in-out infinite, aiGradShift 4s ease infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ai-generate-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.07);
+    }
+
+    .ai-generate-btn__badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    @keyframes aiBtnGlow {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16), 0 10px 22px rgba(99, 102, 241, 0.32); }
+      50% { box-shadow: 0 0 0 5px rgba(168, 85, 247, 0.25), 0 12px 28px rgba(219, 39, 119, 0.36); }
+    }
+
+    @keyframes aiGradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #coverWorkspace {
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    #coverWorkspace.is-ai-blurred {
+      filter: blur(7px) saturate(0.78);
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .template-card {
+      position: relative;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease !important;
+    }
+
+    .template-card:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .template-card.is-selected {
+      border: 2.5px solid #16a34a !important;
+      background: linear-gradient(165deg, #f0fdf4 0%, #dcfce7 100%) !important;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16), 0 14px 28px rgba(22, 163, 74, 0.2) !important;
+      transform: translateY(-4px) scale(1.025);
+      animation: tplSelectPulse 1.8s ease-in-out infinite;
+    }
+
+    .template-card.is-selected .template-card__label {
+      color: #15803d !important;
+      font-weight: 800 !important;
+    }
+
+    @keyframes tplSelectPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16), 0 14px 28px rgba(22, 163, 74, 0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.26), 0 16px 32px rgba(22, 163, 74, 0.28); }
+    }
+
+    .premium-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.35);
+      letter-spacing: 0.03em;
+    }
+
+    .ai-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .ai-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .ai-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, #ffffff 0%, #f8f7ff 55%, #fdf2f8 100%);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 25px 55px rgba(15, 23, 42, 0.28);
+      animation: aiModalIn 0.22s ease-out;
+    }
+
+    @keyframes aiModalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ai-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ai-modal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .ai-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-close-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .ai-field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 7px;
+    }
+
+    .ai-id-field,
+    .ai-subject-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+
+    .ai-id-field:focus,
+    .ai-subject-select:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .ai-guess-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .ai-guess-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .ai-result-card {
+      margin-top: 6px;
+      background: #ffffff;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.08);
+    }
+
+    .ai-result-greet {
+      margin: 0 0 6px 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .ai-result-sub {
+      margin: 0 0 12px 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .ai-section-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6d28d9;
+      background: #f3e8ff;
+      border: 1px solid #e9d5ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .ai-run-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .ai-run-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .ai-err-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .ai-gen-view {
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    .ai-gen-core {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px auto;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+      background-size: 200% 200%;
+      animation: aiGradShift 1.4s ease infinite, aiCorePulse 1.1s ease-in-out infinite;
+      box-shadow: 0 14px 30px rgba(147, 51, 234, 0.35);
+    }
+
+    @keyframes aiCorePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    .ai-gen-heading {
+      margin: 0 0 6px 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .ai-gen-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #ede9fe;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .ai-gen-bar {
+      height: 100%;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #9333ea, #ec4899);
+      animation: aiBarSweep 1.2s ease-in-out infinite;
+    }
+
+    @keyframes aiBarSweep {
+      0% { transform: translateX(-85%); }
+      50% { transform: translateX(135%); }
+      100% { transform: translateX(-85%); }
     }
   </style>
 </head>
@@ -24,84 +379,153 @@
   </header>
 
   <div class="hub-container">
-    <button type="button" class="hub-back-btn" onclick="window.location.href='../index.html'">
-      &larr; Back to Dashboard
-    </button>
+    <div class="cover-top-bar">
+      <button type="button" class="hub-back-btn" onclick="window.location.href='../index.html'">
+        &larr; Back to Dashboard
+      </button>
 
-    <!-- Correct Layout Structure (Fixed overlapping & box sizing) -->
-    <main class="layout">
-      
-      <!-- Left Column: Form & Templates -->
-      <div class="layout__main">
-        <section class="panel" id="detailsPanel">
-          <div class="panel__head">
-            <span class="panel__eyebrow">Step 1</span>
-            <h2>Your details</h2>
-            <button type="button" class="reset-link" id="resetBtn">Reset to defaults</button>
-          </div>
+      <button type="button" class="ai-generate-btn" id="openAiCoverBtn">
+        <span>✦</span>
+        <span>Generate With AI</span>
+        <span class="ai-generate-btn__badge">AI</span>
+      </button>
+    </div>
 
-          <div class="field-grid">
-            <label class="field"><span>Department Name</span><input type="text" id="deptName" maxlength="120"></label>
-            <label class="field"><span>Batch Name</span><input type="text" id="batchName" maxlength="80"></label>
-            <label class="field"><span>Course Code</span><input type="text" id="courseCode" maxlength="40"></label>
-            <label class="field"><span>Course Title</span><input type="text" id="courseTitle" maxlength="120"></label>
-          </div>
+    <div id="coverWorkspace">
+      <main class="layout">
 
-          <p class="fixed-note" id="fixedNote" hidden>
-            This design is fixed for the <strong>EEC Lab Report</strong> — department, course and teacher details are already printed on it. Just fill in <strong>Your Info</strong> below.
-          </p>
-
-          <div class="sub-section" id="teacherSection">
-            <h3>Teacher info <span>Submitted to</span></h3>
-            <div class="field-grid">
-              <label class="field"><span>Teacher Name</span><input type="text" id="teacherName" maxlength="80"></label>
-              <label class="field"><span>Teacher Title</span><input type="text" id="teacherTitle" maxlength="80"></label>
-              <label class="field field--wide"><span>Teacher Department</span><input type="text" id="teacherDept" maxlength="120"></label>
+        <!-- Left Column: Form & Templates -->
+        <div class="layout__main">
+          <section class="panel" id="detailsPanel">
+            <div class="panel__head">
+              <span class="panel__eyebrow">Step 1</span>
+              <h2>Your details</h2>
+              <button type="button" class="reset-link" id="resetBtn">Reset to defaults</button>
             </div>
-          </div>
 
-          <div class="sub-section" id="studentSection">
-            <h3>Your info <span>Submitted by</span></h3>
             <div class="field-grid">
-              <label class="field"><span>Your Name</span><input type="text" id="studentName" maxlength="80"></label>
-              <label class="field"><span>Section</span><input type="text" id="studentSec" maxlength="30"></label>
-              <label class="field"><span>ID No</span><input type="text" id="studentId" maxlength="40"></label>
-              <label class="field"><span>Reg No</span><input type="text" id="studentReg" maxlength="40"></label>
+              <label class="field"><span>Department Name</span><input type="text" id="deptName" maxlength="120"></label>
+              <label class="field"><span>Batch Name</span><input type="text" id="batchName" maxlength="80"></label>
+              <label class="field"><span>Course Code</span><input type="text" id="courseCode" maxlength="40"></label>
+              <label class="field"><span>Course Title</span><input type="text" id="courseTitle" maxlength="120"></label>
             </div>
-          </div>
-        </section>
 
-        <section class="panel" id="templatesPanel">
-          <div class="panel__head">
-            <span class="panel__eyebrow">Step 2</span>
-            <h2>Choose a cover design</h2>
-          </div>
-          <div class="template-grid" id="templateGrid"></div>
-        </section>
+            <p class="fixed-note" id="fixedNote" hidden>
+              This design is fixed for the <strong>EEC Lab Report</strong> — department, course and teacher details are already printed on it. Just fill in <strong>Your Info</strong> below.
+            </p>
+
+            <div class="sub-section" id="teacherSection">
+              <h3>Teacher info <span>Submitted to</span></h3>
+              <div class="field-grid">
+                <label class="field"><span>Teacher Name</span><input type="text" id="teacherName" maxlength="80"></label>
+                <label class="field"><span>Teacher Title</span><input type="text" id="teacherTitle" maxlength="80"></label>
+                <label class="field field--wide"><span>Teacher Department</span><input type="text" id="teacherDept" maxlength="120"></label>
+              </div>
+            </div>
+
+            <div class="sub-section" id="studentSection">
+              <h3>Your info <span>Submitted by</span></h3>
+              <div class="field-grid">
+                <label class="field"><span>Your Name</span><input type="text" id="studentName" maxlength="80"></label>
+                <label class="field"><span>Section</span><input type="text" id="studentSec" maxlength="30"></label>
+                <label class="field"><span>ID No</span><input type="text" id="studentId" maxlength="40"></label>
+                <label class="field"><span>Reg No</span><input type="text" id="studentReg" maxlength="40"></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="templatesPanel">
+            <div class="panel__head">
+              <span class="panel__eyebrow">Step 2</span>
+              <h2>Choose a cover design</h2>
+            </div>
+            <div class="template-grid" id="templateGrid"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Live Preview & Download -->
+        <div class="layout__side">
+          <section class="panel preview-panel">
+            <div class="panel__head">
+              <span class="panel__eyebrow">Step 3</span>
+              <h2>Preview &amp; download</h2>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="previewCanvas" width="1414" height="2000"></canvas>
+              <div class="canvas-wrap__loading" id="canvasLoading">Loading template…</div>
+            </div>
+            <button type="button" class="download-btn" id="downloadBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="currentColor" d="M12 16.5l-5.5-5.5 1.4-1.4L11 12.7V3h2v9.7l3.1-3.1 1.4 1.4L12 16.5zM5 19h14v2H5z" />
+              </svg>
+              Download high-quality JPG
+            </button>
+            <p class="preview-hint">Downloads as a print-ready JPG sized for A4.</p>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Generate With AI Popup Modal -->
+  <div class="ai-modal-backdrop" id="aiAssistantModal" role="dialog" aria-modal="true" aria-labelledby="aiModalLabel">
+    <div class="ai-modal-box">
+      <div class="ai-modal-top">
+        <span class="ai-modal-pill" id="aiModalLabel">✦ Generate With AI</span>
+        <button type="button" class="ai-close-btn" id="closeAiCoverBtn" aria-label="Close">&times;</button>
       </div>
 
-      <!-- Right Column: Live Preview & Download -->
-      <div class="layout__side">
-        <section class="panel preview-panel">
-          <div class="panel__head">
-            <span class="panel__eyebrow">Step 3</span>
-            <h2>Preview &amp; download</h2>
+      <div id="aiInputStage">
+        <label for="aiStudentIdInput" class="ai-field-label">Enter Your Student ID</label>
+        <input type="text" id="aiStudentIdInput" class="ai-id-field" placeholder="e.g., 260013" />
+        <button type="button" class="ai-guess-btn" id="aiGuessBtn">
+          ✦ Guess
+        </button>
+        <div id="aiErrorBox" class="ai-err-banner" style="display:none;"></div>
+      </div>
+
+      <div id="aiGuessLoadingStage" style="display:none;">
+        <div class="ai-gen-view">
+          <div class="ai-gen-core"></div>
+          <p class="ai-gen-heading">Searching Student Directory...</p>
+          <div class="ai-gen-track">
+            <div class="ai-gen-bar"></div>
           </div>
-          <div class="canvas-wrap">
-            <canvas id="previewCanvas" width="1414" height="2000"></canvas>
-            <div class="canvas-wrap__loading" id="canvasLoading">Loading template…</div>
-          </div>
-          <button type="button" class="download-btn" id="downloadBtn">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path fill="currentColor" d="M12 16.5l-5.5-5.5 1.4-1.4L11 12.7V3h2v9.7l3.1-3.1 1.4 1.4L12 16.5zM5 19h14v2H5z" />
-            </svg>
-            Download high-quality JPG
+        </div>
+      </div>
+
+      <div id="aiConfirmStage" style="display:none;">
+        <div class="ai-result-card">
+          <span class="ai-section-pill" id="aiDetectedSectionBadge">Section A</span>
+          <p class="ai-result-greet" id="aiMatchedGreeting"></p>
+          <p class="ai-result-sub">এক ক্লিকে কাভার ফোটো বানাতে সাবজেক্ট সিলেক্ট করে Generate বাটনে ক্লিক করো!</p>
+
+          <label for="aiSubjectSelect" class="ai-field-label">Select Subject</label>
+          <select id="aiSubjectSelect" class="ai-subject-select">
+            <option value="spl">1. Structured Programming Language Lab</option>
+            <option value="eec">2. Electrical and Electronic Circuit Lab</option>
+            <option value="physics">3. Physics</option>
+            <option value="english">4. English</option>
+            <option value="calculus">5. Calculus</option>
+          </select>
+
+          <button type="button" class="ai-run-btn" id="aiGenerateRunBtn">
+            ⚡ Generate
           </button>
-          <p class="preview-hint">Downloads as a print-ready JPG sized for A4.</p>
-        </section>
+        </div>
       </div>
 
-    </main>
+      <div id="aiGeneratingStage" style="display:none;">
+        <div class="ai-gen-view">
+          <div class="ai-gen-core"></div>
+          <p class="ai-gen-heading" id="aiGeneratingText">Generating your cover page...</p>
+          <div class="ai-gen-track">
+            <div class="ai-gen-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- bKash Modal -->
