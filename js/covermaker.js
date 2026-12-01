@@ -776,6 +776,43 @@ function runAiCoverGeneration() {
     applyGuessedStudentAndSubject(aiGuessedStudent, chosenSubject);
     closeAiCoverAssistant();
   }, 2400);
+  function scrollToPreviewAfterGenerate() {
+  const previewTarget =
+    document.querySelector('.preview-panel') ||
+    document.getElementById('previewCanvas');
+
+  if (!previewTarget) return;
+
+  requestAnimationFrame(() => {
+    previewTarget.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+}
+
+function runAiCoverGeneration() {
+  if (!aiGuessedStudent) return;
+
+  const subjectSelect = document.getElementById('aiSubjectSelect');
+  const chosenSubject = subjectSelect ? subjectSelect.value : 'spl';
+
+  document.getElementById('aiInputStage').style.display = 'none';
+  document.getElementById('aiGuessLoadingStage').style.display = 'none';
+  document.getElementById('aiConfirmStage').style.display = 'none';
+  document.getElementById('aiGeneratingStage').style.display = 'block';
+
+  const statusText = document.getElementById('aiGeneratingText');
+  if (statusText) {
+    statusText.textContent = `Generating cover for ${formatStudentName(aiGuessedStudent.name)}...`;
+  }
+
+  aiGenerationTimer = setTimeout(() => {
+    applyGuessedStudentAndSubject(aiGuessedStudent, chosenSubject);
+    closeAiCoverAssistant();
+    scrollToPreviewAfterGenerate();
+  }, 2400);
+}
 }
 
 const bkashModal = document.getElementById("bkash-modal");

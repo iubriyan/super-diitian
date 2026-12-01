@@ -368,6 +368,22 @@
       50% { transform: translateX(135%); }
       100% { transform: translateX(-85%); }
     }
+    @media (max-width: 640px) {
+  .cover-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .cover-top-bar .hub-back-btn {
+    align-self: flex-start;
+  }
+
+  .ai-generate-btn {
+    margin: 0 auto;
+    justify-content: center;
+  }
+}
   </style>
 </head>
 <body>
