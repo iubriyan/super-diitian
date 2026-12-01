@@ -75,18 +75,6 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .syllabus-notice {
-      display: none;
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
     .syllabus-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -271,7 +259,6 @@
         <span class="syllabus-banner__pill">Semesters 1–8</span>
       </div>
 
-      <div class="syllabus-notice" id="syllabusNotice"></div>
       <div class="syllabus-grid" id="syllabusGrid"></div>
     </div>
   </div>
@@ -380,72 +367,6 @@
       </svg>
     `;
 
-    function showSyllabusNotice(msg) {
-      const box = document.getElementById("syllabusNotice");
-      if (!box) return;
-      box.textContent = msg;
-      box.style.display = "block";
-    }
-
-    async function resolveSyllabusUrl(url) {
-      const candidates = [
-        url,
-        encodeURI(url),
-        url.replace("1st_semester.pdf", "1st_Semester.pdf")
-      ];
-      for (const candidate of [...new Set(candidates)]) {
-        try {
-          const res = await fetch(candidate, { method: "HEAD" });
-          if (res.ok) return candidate;
-        } catch (_) {}
-      }
-      return null;
-    }
-
-    async function handleViewPdf(url, semTitle) {
-      const foundUrl = await resolveSyllabusUrl(url);
-      if (!foundUrl) {
-        showSyllabusNotice(`${semTitle} PDF ফাইলটি Vercel ডিপ্লয়মেন্টের syllabus ফোল্ডারে পাওয়া যায়নি। GitHub-এ ফাইলটি আছে কি না চেক করো।`);
-        return;
-      }
-      window.open(foundUrl, "_blank", "noopener");
-    }
-
-    async function handleDownloadPdf(url, fileName, semTitle, btnEl) {
-      const foundUrl = await resolveSyllabusUrl(url);
-      if (!foundUrl) {
-        showSyllabusNotice(`${semTitle} PDF ডাউনলোড করা যায়নি—ফাইলটি syllabus ফোল্ডারে আপলোড করা আছে কি না যাচাই করো।`);
-        return;
-      }
-
-      const prevHtml = btnEl ? btnEl.innerHTML : "";
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.textContent = "Downloading...";
-      }
-
-      try {
-        const res = await fetch(foundUrl);
-        if (!res.ok) throw new Error("Network error");
-        const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
-      } catch (_) {
-        window.open(foundUrl, "_blank", "noopener");
-      } finally {
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = prevHtml;
-        }
-      }
-    }
-
     function renderSyllabusCards() {
       const grid = document.getElementById("syllabusGrid");
       if (!grid) return;
@@ -480,16 +401,14 @@
               </div>
             </div>
             <div class="syllabus-actions">
-              <button type="button" class="syl-btn syl-btn--view"
-                onclick="handleViewPdf('${item.pdfUrl}', '${item.title}')">
+              <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="syl-btn syl-btn--view">
                 ${VIEW_ICON}
                 <span>View</span>
-              </button>
-              <button type="button" class="syl-btn syl-btn--download"
-                onclick="handleDownloadPdf('${item.pdfUrl}', '${item.fileName}', '${item.title}', this)">
+              </a>
+              <a href="${item.pdfUrl}" download="${item.fileName}" class="syl-btn syl-btn--download">
                 ${DL_ICON}
                 <span>Download</span>
-              </button>
+              </a>
             </div>
           </div>
         `;
