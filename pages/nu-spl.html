@@ -23,8 +23,10 @@
     }
 
     .nuq-banner {
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f5f3ff 100%);
-      border: 1.5px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+      border: 1.5px solid #4338ca;
       border-radius: 22px;
       padding: 18px 22px;
       margin-bottom: 18px;
@@ -33,7 +35,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 12px 26px rgba(30, 27, 75, 0.22);
     }
 
     .nuq-banner__left {
@@ -43,26 +45,36 @@
     }
 
     .nuq-banner__icon {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 15px;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.35);
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .nuq-banner__eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+      margin-bottom: 2px;
     }
 
     .nuq-banner__title {
       margin: 0;
       font-family: 'Inter', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #ffffff;
       letter-spacing: -0.02em;
     }
 
@@ -80,87 +92,166 @@
       align-items: center;
       gap: 6px;
       padding: 8px 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
       font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .nuq-back-link:hover {
-      background: #f1f5f9;
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .nuq-order-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .nuq-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
     }
 
     .nuq-card {
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --accent-border: #dbeafe;
-      background: linear-gradient(165deg, #ffffff 0%, var(--accent-soft) 100%);
-      border: 1.5px solid var(--accent-border);
+      --c-main: #2563eb;
+      --c-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      --c-soft: #eff6ff;
+      --c-border: #bfdbfe;
+      --c-glow: rgba(37, 99, 235, 0.14);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, #ffffff 58%, var(--c-soft) 100%);
+      border: 1.5px solid var(--c-border);
       border-radius: 22px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nuq-card::before {
+      content: "";
+      position: absolute;
+      right: -26px;
+      top: -26px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--c-glow);
+      pointer-events: none;
     }
 
     .nuq-card:hover {
       transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
+      border-color: var(--c-main);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .nuq-card--latest {
+      --c-main: #4f46e5;
+      --c-grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --c-soft: #eef2ff;
+      --c-border: #c7d2fe;
+      --c-glow: rgba(79, 70, 229, 0.16);
+    }
+
+    .nuq-card--teal {
+      --c-main: #0891b2;
+      --c-grad: linear-gradient(135deg, #0891b2 0%, #0284c7 100%);
+      --c-soft: #ecfeff;
+      --c-border: #a5f3fc;
+      --c-glow: rgba(8, 145, 178, 0.15);
+    }
+
+    .nuq-card--emerald {
+      --c-main: #059669;
+      --c-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      --c-soft: #ecfdf5;
+      --c-border: #a7f3d0;
+      --c-glow: rgba(5, 150, 105, 0.14);
     }
 
     .nuq-card__top {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: flex-start;
-      gap: 13px;
+      align-items: center;
+      gap: 14px;
     }
 
-    .nuq-year-badge {
-      min-width: 56px;
-      height: 46px;
-      padding: 0 10px;
-      border-radius: 14px;
-      background: var(--accent);
+    .nuq-year-box {
+      min-width: 64px;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 16px;
+      background: var(--c-grad);
       color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 18px var(--c-glow);
+    }
+
+    .nuq-year-box__num {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .nuq-year-box__tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .nuq-card__meta {
+      min-width: 0;
+      flex: 1;
     }
 
     .nuq-card__title {
-      margin: 0 0 4px 0;
-      font-size: 1rem;
-      font-weight: 700;
+      margin: 0 0 3px 0;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: #0f172a;
+      letter-spacing: -0.01em;
     }
 
     .nuq-card__sub {
       margin: 0;
       font-size: 0.8rem;
+      font-weight: 500;
       color: #64748b;
-      line-height: 1.42;
+      line-height: 1.38;
     }
 
     .nuq-actions {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      padding-top: 4px;
     }
 
     .nuq-btn {
@@ -168,36 +259,41 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 13px;
       font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
       white-space: nowrap;
+    }
+
+    .nuq-btn:active {
+      transform: scale(0.98);
     }
 
     .nuq-btn--view {
       background: #ffffff;
-      color: var(--accent);
-      border: 1.5px solid var(--accent-border);
+      color: var(--c-main);
+      border: 1.5px solid var(--c-border);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
     .nuq-btn--view:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--c-soft);
+      border-color: var(--c-main);
     }
 
     .nuq-btn--download {
-      background: var(--accent);
+      background: var(--c-grad);
       color: #ffffff;
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+      border: 1.5px solid transparent;
+      box-shadow: 0 8px 16px var(--c-glow);
     }
 
     .nuq-btn--download:hover {
-      filter: brightness(0.94);
+      filter: brightness(1.05);
     }
   </style>
 </head>
@@ -220,13 +316,16 @@
       <div class="nuq-banner">
         <div class="nuq-banner__left">
           <div class="nuq-banner__icon">SPL</div>
-          <h1 class="nuq-banner__title">Structured Programming Language — NU Questions</h1>
+          <div>
+            <span class="nuq-banner__eyebrow">NU Board Questions</span>
+            <h1 class="nuq-banner__title">Structured Programming Language</h1>
+          </div>
         </div>
       </div>
 
       <div class="nuq-sub-nav">
         <a href="nu-questions.html" class="nuq-back-link">&larr; All Subjects</a>
-        <span style="font-size: 0.82rem; font-weight: 700; color: #475569;">Latest to Oldest (2025 &rarr; 2015)</span>
+        <span class="nuq-order-pill">2025 &rarr; 2015</span>
       </div>
 
       <div class="nuq-grid" id="splQuestionsGrid"></div>
@@ -246,15 +345,22 @@
 
   <script>
     const SPL_QUESTIONS = [
-      { year: 2015, label: "NU Board Question 2015", pdfUrl: "../nu-questions/spl/spl_2015.pdf", fileName: "spl_2015.pdf" },
-      { year: 2016, label: "NU Board Question 2016", pdfUrl: "../nu-questions/spl/spl_2016.pdf", fileName: "spl_2016.pdf" },
-      { year: 2018, label: "NU Board Question 2018", pdfUrl: "../nu-questions/spl/spl_2018.pdf", fileName: "spl_2018.pdf" },
-      { year: 2020, label: "NU Board Question 2020", pdfUrl: "../nu-questions/spl/spl_2020.pdf", fileName: "spl_2020.pdf" },
-      { year: 2021, label: "NU Board Question 2021", pdfUrl: "../nu-questions/spl/spl_2021.pdf", fileName: "spl_2021.pdf" },
-      { year: 2022, label: "NU Board Question 2022", pdfUrl: "../nu-questions/spl/spl_2022.pdf", fileName: "spl_2022.pdf" },
-      { year: 2023, label: "NU Board Question 2023", pdfUrl: "../nu-questions/spl/spl_2023.pdf", fileName: "spl_2023.pdf" },
-      { year: 2024, label: "NU Board Question 2024", pdfUrl: "../nu-questions/spl/spl_2024.pdf", fileName: "spl_2024.pdf" },
-      { year: 2025, label: "NU Board Question 2025", pdfUrl: "../nu-questions/spl/spl_2025.pdf", fileName: "spl_2025.pdf" }
+      { year: 2015, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2015.pdf", fileName: "spl_2015.pdf" },
+      { year: 2016, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2016.pdf", fileName: "spl_2016.pdf" },
+      { year: 2018, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2018.pdf", fileName: "spl_2018.pdf" },
+      { year: 2020, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2020.pdf", fileName: "spl_2020.pdf" },
+      { year: 2021, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2021.pdf", fileName: "spl_2021.pdf" },
+      { year: 2022, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2022.pdf", fileName: "spl_2022.pdf" },
+      { year: 2023, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2023.pdf", fileName: "spl_2023.pdf" },
+      { year: 2024, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2024.pdf", fileName: "spl_2024.pdf" },
+      { year: 2025, label: "NU CSE Board Exam PDF", pdfUrl: "../nu-questions/spl/spl_2025.pdf", fileName: "spl_2025.pdf" }
+    ];
+
+    const CARD_THEMES = [
+      "nuq-card--latest",
+      "",
+      "nuq-card--teal",
+      "nuq-card--emerald"
     ];
 
     const VIEW_SVG = `
@@ -280,27 +386,35 @@
 
       const sorted = [...SPL_QUESTIONS].sort((a, b) => b.year - a.year);
 
-      grid.innerHTML = sorted.map((q) => `
-        <div class="nuq-card">
-          <div class="nuq-card__top">
-            <div class="nuq-year-badge">${q.year}</div>
-            <div>
-              <h2 class="nuq-card__title">SPL — ${q.year}</h2>
-              <p class="nuq-card__sub">${q.label}</p>
+      grid.innerHTML = sorted.map((q, idx) => {
+        const themeClass = idx === 0 ? "nuq-card--latest" : CARD_THEMES[idx % CARD_THEMES.length];
+        const tagText = idx === 0 ? "Latest" : "NU PDF";
+
+        return `
+          <div class="nuq-card ${themeClass}">
+            <div class="nuq-card__top">
+              <div class="nuq-year-box">
+                <span class="nuq-year-box__num">${q.year}</span>
+                <span class="nuq-year-box__tag">${tagText}</span>
+              </div>
+              <div class="nuq-card__meta">
+                <h2 class="nuq-card__title">SPL — ${q.year}</h2>
+                <p class="nuq-card__sub">${q.label}</p>
+              </div>
+            </div>
+            <div class="nuq-actions">
+              <a href="${q.pdfUrl}" target="_blank" rel="noopener" class="nuq-btn nuq-btn--view">
+                ${VIEW_SVG}
+                <span>View</span>
+              </a>
+              <a href="${q.pdfUrl}" download="${q.fileName}" class="nuq-btn nuq-btn--download">
+                ${DL_SVG}
+                <span>Download</span>
+              </a>
             </div>
           </div>
-          <div class="nuq-actions">
-            <a href="${q.pdfUrl}" target="_blank" rel="noopener" class="nuq-btn nuq-btn--view">
-              ${VIEW_SVG}
-              <span>View</span>
-            </a>
-            <a href="${q.pdfUrl}" download="${q.fileName}" class="nuq-btn nuq-btn--download">
-              ${DL_SVG}
-              <span>Download</span>
-            </a>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     renderSplQuestions();
