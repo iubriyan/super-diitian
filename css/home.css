@@ -1662,3 +1662,86 @@
   --hc-border: #cbd5e1;
   --hc-glow: rgba(15, 23, 42, 0.15);
 }
+/* ============================================================
+   Cute Soft Hype Badge & Gentle Glow Animation
+   ============================================================ */
+
+.hub-card.is-cute-hot {
+  animation: sdCuteSoftGlow 3s ease-in-out infinite;
+}
+
+.cute-hype-pill {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  animation: sdCutePillBob 2.2s ease-in-out infinite;
+}
+
+.cute-hype-pill--coral {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.14);
+}
+
+.cute-hype-pill--aqua {
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #a5f3fc;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.14);
+}
+
+.cute-hype-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: sdCuteDotBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes sdCuteSoftGlow {
+  0%, 100% {
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+  }
+  50% {
+    box-shadow: 0 12px 26px rgba(59, 130, 246, 0.13);
+  }
+}
+
+@keyframes sdCutePillBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes sdCuteDotBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-card.is-cute-hot,
+  .cute-hype-pill,
+  .cute-hype-dot {
+    animation: none;
+  }
+}
