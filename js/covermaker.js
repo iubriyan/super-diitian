@@ -21,8 +21,8 @@ const TEMPLATES = [
     zones: {
       deptBatch: { xPct: 10, wPct: 80, yPct: 15, hPct: 13, align: 'center' },
       course:    { xPct: 12, wPct: 75, yPct: 30, hPct: 14, align: 'center' },
-      teacher:   { xPct: 9,  wPct: 29, yPct: 50.5, hPct: 16, align: 'left' },
-      student:   { xPct: 41, wPct: 38, yPct: 48.5, hPct: 20, align: 'left' },
+      teacher:   { xPct: 9,  wPct: 29, yPct: 50.2, hPct: 16, align: 'left' },
+      student:   { xPct: 41, wPct: 38, yPct: 48.4, hPct: 20, align: 'left' },
     }
   },
   {
@@ -30,7 +30,7 @@ const TEMPLATES = [
     zones: {
       deptBatch: { xPct: 10, wPct: 80, yPct: 13, hPct: 17, align: 'center' },
       course:    { xPct: 10, wPct: 80, yPct: 35, hPct: 14, align: 'center' },
-      teacher:   { xPct: 17, wPct: 40, yPct: 55.2, hPct: 11, align: 'left' },
+      teacher:   { xPct: 17, wPct: 40, yPct: 55, hPct: 11, align: 'left' },
       student:   { xPct: 65, wPct: 32, yPct: 55.2, hPct: 13, align: 'left' },
     }
   },
@@ -66,8 +66,8 @@ const TEMPLATES = [
     zones: {
       deptBatch: { xPct: 10, wPct: 80, yPct: 16.6, hPct: 15, align: 'center' },
       course:    { xPct: 10, wPct: 80, yPct: 35, hPct: 14, align: 'center' },
-      teacher:   { xPct: 17, wPct: 41, yPct: 51.5, hPct: 20, align: 'left' },
-      student:   { xPct: 65, wPct: 32, yPct: 52.5, hPct: 20, align: 'left' },
+      teacher:   { xPct: 17, wPct: 41, yPct: 51.2, hPct: 20, align: 'left' },
+      student:   { xPct: 65, wPct: 32, yPct: 52.2, hPct: 20, align: 'left' },
     }
   },
   {
