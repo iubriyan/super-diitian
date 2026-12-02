@@ -22,8 +22,8 @@
       object-fit: contain;
     }
 
-    .nu-banner {
-      background: linear-gradient(135deg, #f8fafc 0%, #ecfeff 55%, #eff6ff 100%);
+    .nuq-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f5f3ff 100%);
       border: 1.5px solid #e2e8f0;
       border-radius: 22px;
       padding: 18px 22px;
@@ -36,26 +36,26 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
-    .nu-banner__left {
+    .nuq-banner__left {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .nu-banner__icon {
+    .nuq-banner__icon {
       width: 48px;
       height: 48px;
       border-radius: 15px;
-      background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(8, 145, 178, 0.22);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
     }
 
-    .nu-banner__title {
+    .nuq-banner__title {
       margin: 0;
       font-family: 'Inter', sans-serif;
       font-size: 1.25rem;
@@ -64,7 +64,7 @@
       letter-spacing: -0.02em;
     }
 
-    .nu-banner__pill {
+    .nuq-banner__pill {
       background: #ffffff;
       color: #475569;
       border: 1px solid #e2e8f0;
@@ -73,70 +73,131 @@
       padding: 6px 13px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .subject-grid {
+    .nuq-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 16px;
     }
 
-    .subject-card {
-      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
-      border: 1.5px solid #e2e8f0;
-      border-radius: 20px;
+    .nuq-card {
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #dbeafe;
+      background: linear-gradient(165deg, #ffffff 0%, var(--accent-soft) 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 22px;
       padding: 18px;
-      text-align: left;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .subject-card:hover {
+    .nuq-card:hover {
       transform: translateY(-3px);
-      border-color: #0891b2;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      border-color: var(--accent);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
     }
 
-    .subject-card__tag {
-      display: inline-block;
-      font-size: 0.74rem;
+    .nuq-card--clickable {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nuq-tone--blue {
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #dbeafe;
+    }
+
+    .nuq-tone--green {
+      --accent: #16a34a;
+      --accent-soft: #f0fdf4;
+      --accent-border: #dcfce7;
+    }
+
+    .nuq-tone--amber {
+      --accent: #d97706;
+      --accent-soft: #fefce8;
+      --accent-border: #fef08a;
+    }
+
+    .nuq-tone--purple {
+      --accent: #7c3aed;
+      --accent-soft: #faf5ff;
+      --accent-border: #f3e8ff;
+    }
+
+    .nuq-tone--teal {
+      --accent: #0891b2;
+      --accent-soft: #ecfeff;
+      --accent-border: #cffafe;
+    }
+
+    .nuq-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .nuq-badge {
+      min-width: 52px;
+      height: 46px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: #0891b2;
-      background: #ecfeff;
-      border: 1px solid #cffafe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
     }
 
-    .subject-card__title {
+    .nuq-card__title {
       margin: 0 0 4px 0;
       font-size: 1rem;
       font-weight: 700;
       color: #0f172a;
+      line-height: 1.35;
     }
 
-    .subject-card__meta {
+    .nuq-card__sub {
       margin: 0;
       font-size: 0.8rem;
       color: #64748b;
+      line-height: 1.42;
     }
 
-    .question-view-header {
+    .nuq-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .nuq-sub-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .back-to-subjects-btn {
+    .nuq-back-sub-btn {
       padding: 8px 14px;
       border-radius: 11px;
       border: 1.5px solid #cbd5e1;
@@ -147,57 +208,62 @@
       cursor: pointer;
     }
 
-    .back-to-subjects-btn:hover {
+    .nuq-back-sub-btn:hover {
       background: #f1f5f9;
     }
 
-    .year-question-list {
+    .nuq-actions {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .year-q-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .year-q-card__year {
-      margin: 0 0 3px 0;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .year-q-card__label {
-      margin: 0;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .q-open-btn {
+    .nuq-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
-      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 12px;
       font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
       white-space: nowrap;
     }
 
-    .q-open-btn:hover {
-      filter: brightness(0.95);
+    .nuq-btn--view {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .nuq-btn--view:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .nuq-btn--download {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .nuq-btn--download:hover {
+      filter: brightness(0.94);
+    }
+
+    @media (max-width: 600px) {
+      .nuq-banner__pill {
+        display: none;
+      }
+
+      .nuq-banner__title {
+        font-size: 1.1rem;
+      }
     }
   </style>
 </head>
@@ -217,34 +283,34 @@
     </button>
 
     <div class="hub-panel">
-      <div class="nu-banner">
-        <div class="nu-banner__left">
-          <div class="nu-banner__icon">
+      <div class="nuq-banner">
+        <div class="nuq-banner__left">
+          <div class="nuq-banner__icon">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
             </svg>
           </div>
-          <h1 class="nu-banner__title" id="nuPageTitle">NU Board Questions</h1>
+          <h1 class="nuq-banner__title" id="nuqBannerTitle">NU Board Questions</h1>
         </div>
-        <span class="nu-banner__pill">National University Archive</span>
+        <span class="nuq-banner__pill">National University Archive</span>
       </div>
 
-      <!-- Step 1: Subject List -->
-      <div id="subjectsView">
-        <div class="subject-grid" id="subjectGrid"></div>
+      <!-- Subject Cards View -->
+      <div id="nuqSubjectsSection">
+        <div class="nuq-grid" id="nuqSubjectsGrid"></div>
       </div>
 
-      <!-- Step 2: Year-wise PDFs for Selected Subject -->
-      <div id="questionsView" style="display: none;">
-        <div class="question-view-header">
-          <button type="button" class="back-to-subjects-btn" onclick="showSubjectsView()">
+      <!-- Year-wise PDFs View -->
+      <div id="nuqQuestionsSection" style="display: none;">
+        <div class="nuq-sub-header">
+          <button type="button" class="nuq-back-sub-btn" onclick="backToSubjects()">
             &larr; All Subjects
           </button>
-          <span id="selectedSubjectLabel" style="font-weight: 800; color: #0f172a;"></span>
+          <span id="nuqActiveSubjectHeading" style="font-weight: 800; color: #0f172a; font-size: 0.95rem;"></span>
         </div>
-        <div class="year-question-list" id="questionYearList"></div>
+        <div class="nuq-grid" id="nuqYearsGrid"></div>
       </div>
     </div>
   </div>
@@ -261,75 +327,159 @@
   </footer>
 
   <script>
-    const NU_SUBJECTS = [
+    const NU_SUBJECT_ARCHIVE = [
       {
         id: "spl",
         code: "SPL",
         name: "Structured Programming Language",
-        subtitle: "NU CSE Board Questions (Year-wise PDF)",
+        subtitle: "NU Board Question PDFs (Latest First)",
+        tone: "nuq-tone--blue",
         questions: [
-          { year: 2015, title: "NU Board Question 2015", pdfUrl: "../nu-questions/spl/spl_2015.pdf" },
-          { year: 2016, title: "NU Board Question 2016", pdfUrl: "../nu-questions/spl/spl_2016.pdf" },
-          { year: 2018, title: "NU Board Question 2018", pdfUrl: "../nu-questions/spl/spl_2018.pdf" },
-          { year: 2020, title: "NU Board Question 2020", pdfUrl: "../nu-questions/spl/spl_2020.pdf" },
-          { year: 2021, title: "NU Board Question 2021", pdfUrl: "../nu-questions/spl/spl_2021.pdf" },
-          { year: 2022, title: "NU Board Question 2022", pdfUrl: "../nu-questions/spl/spl_2022.pdf" },
-          { year: 2023, title: "NU Board Question 2023", pdfUrl: "../nu-questions/spl/spl_2023.pdf" },
-          { year: 2024, title: "NU Board Question 2024", pdfUrl: "../nu-questions/spl/spl_2024.pdf" },
-          { year: 2025, title: "NU Board Question 2025", pdfUrl: "../nu-questions/spl/spl_2025.pdf" }
+          { year: 2015, label: "NU Board Question 2015", pdfUrl: "../nu-questions/spl/spl_2015.pdf", fileName: "spl_2015.pdf" },
+          { year: 2016, label: "NU Board Question 2016", pdfUrl: "../nu-questions/spl/spl_2016.pdf", fileName: "spl_2016.pdf" },
+          { year: 2018, label: "NU Board Question 2018", pdfUrl: "../nu-questions/spl/spl_2018.pdf", fileName: "spl_2018.pdf" },
+          { year: 2020, label: "NU Board Question 2020", pdfUrl: "../nu-questions/spl/spl_2020.pdf", fileName: "spl_2020.pdf" },
+          { year: 2021, label: "NU Board Question 2021", pdfUrl: "../nu-questions/spl/spl_2021.pdf", fileName: "spl_2021.pdf" },
+          { year: 2022, label: "NU Board Question 2022", pdfUrl: "../nu-questions/spl/spl_2022.pdf", fileName: "spl_2022.pdf" },
+          { year: 2023, label: "NU Board Question 2023", pdfUrl: "../nu-questions/spl/spl_2023.pdf", fileName: "spl_2023.pdf" },
+          { year: 2024, label: "NU Board Question 2024", pdfUrl: "../nu-questions/spl/spl_2024.pdf", fileName: "spl_2024.pdf" },
+          { year: 2025, label: "NU Board Question 2025", pdfUrl: "../nu-questions/spl/spl_2025.pdf", fileName: "spl_2025.pdf" }
         ]
+      },
+      {
+        id: "eec",
+        code: "EEC",
+        name: "Electrical and Electronic Circuit",
+        subtitle: "NU Board Question PDFs (Coming Soon)",
+        tone: "nuq-tone--green",
+        questions: []
+      },
+      {
+        id: "physics",
+        code: "PHY",
+        name: "Physics",
+        subtitle: "NU Board Question PDFs (Coming Soon)",
+        tone: "nuq-tone--amber",
+        questions: []
+      },
+      {
+        id: "calculus",
+        code: "CAL",
+        name: "Calculus",
+        subtitle: "NU Board Question PDFs (Coming Soon)",
+        tone: "nuq-tone--purple",
+        questions: []
+      },
+      {
+        id: "english",
+        code: "ENG",
+        name: "English",
+        subtitle: "NU Board Question PDFs (Coming Soon)",
+        tone: "nuq-tone--teal",
+        questions: []
       }
     ];
 
-    function renderSubjects() {
-      const grid = document.getElementById("subjectGrid");
+    const VIEW_SVG = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+
+    const DL_SVG = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    `;
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById("nuqSubjectsGrid");
       if (!grid) return;
 
-      grid.innerHTML = NU_SUBJECTS.map((sub) => `
-        <button type="button" class="subject-card" onclick="openSubjectQuestions('${sub.id}')">
-          <div>
-            <span class="subject-card__tag">${sub.code}</span>
-            <h2 class="subject-card__title">${sub.name}</h2>
-            <p class="subject-card__meta">${sub.subtitle}</p>
-          </div>
-          <div style="font-size: 0.82rem; font-weight: 800; color: #0891b2;">
-            ${sub.questions.length} Years PDF &rarr;
-          </div>
-        </button>
-      `).join("");
+      grid.innerHTML = NU_SUBJECT_ARCHIVE.map((sub) => {
+        const countText = sub.questions.length
+          ? `${sub.questions.length} Board Questions`
+          : "PDFs Coming Soon";
+
+        return `
+          <button type="button" class="nuq-card nuq-card--clickable ${sub.tone}" onclick="openSubjectDetail('${sub.id}')">
+            <div class="nuq-card__top">
+              <div class="nuq-badge">${sub.code}</div>
+              <div>
+                <h2 class="nuq-card__title">${sub.name}</h2>
+                <p class="nuq-card__sub">${sub.subtitle}</p>
+              </div>
+            </div>
+            <div class="nuq-card__foot">
+              <span>${countText}</span>
+              <span>Open &rarr;</span>
+            </div>
+          </button>
+        `;
+      }).join("");
     }
 
-    function openSubjectQuestions(subjectId) {
-      const subject = NU_SUBJECTS.find((s) => s.id === subjectId);
+    function openSubjectDetail(subjectId) {
+      const subject = NU_SUBJECT_ARCHIVE.find((s) => s.id === subjectId);
       if (!subject) return;
 
-      document.getElementById("subjectsView").style.display = "none";
-      document.getElementById("questionsView").style.display = "block";
-      document.getElementById("selectedSubjectLabel").textContent = `${subject.name} — Board Questions`;
+      document.getElementById("nuqSubjectsSection").style.display = "none";
+      document.getElementById("nuqQuestionsSection").style.display = "block";
+      document.getElementById("nuqActiveSubjectHeading").textContent = `${subject.name} (${subject.code})`;
 
-      const sortedQuestions = [...subject.questions].sort((a, b) => a.year - b.year);
-
-      const listEl = document.getElementById("questionYearList");
-      listEl.innerHTML = sortedQuestions.map((q) => `
-        <div class="year-q-card">
-          <div>
-            <h3 class="year-q-card__year">${q.year}</h3>
-            <p class="year-q-card__label">${q.title}</p>
+      const yearsGrid = document.getElementById("nuqYearsGrid");
+      if (!subject.questions.length) {
+        yearsGrid.innerHTML = `
+          <div class="nuq-card ${subject.tone}" style="grid-column: 1 / -1;">
+            <div class="nuq-card__top">
+              <div class="nuq-badge">${subject.code}</div>
+              <div>
+                <h2 class="nuq-card__title">${subject.name} — Board Questions</h2>
+                <p class="nuq-card__sub">এই সাবজেক্টের বোর্ড প্রশ্ন PDF এখনো যুক্ত করা হয়নি। ফাইল যুক্ত হলে এখানে সাল অনুযায়ী দেখাবে।</p>
+              </div>
+            </div>
           </div>
-          <a href="${q.pdfUrl}" target="_blank" rel="noopener" class="q-open-btn">
-            <span>Open PDF</span>
-            <span>&nearr;</span>
-          </a>
+        `;
+        return;
+      }
+
+      // লেটেস্ট সাল (যেমন 2025) আগে রেখে নিচের দিকে সিরিয়াল করা হয়েছে
+      const sortedLatestFirst = [...subject.questions].sort((a, b) => b.year - a.year);
+
+      yearsGrid.innerHTML = sortedLatestFirst.map((q) => `
+        <div class="nuq-card ${subject.tone}">
+          <div class="nuq-card__top">
+            <div class="nuq-badge">${q.year}</div>
+            <div>
+              <h2 class="nuq-card__title">${subject.code} — ${q.year}</h2>
+              <p class="nuq-card__sub">${q.label}</p>
+            </div>
+          </div>
+          <div class="nuq-actions">
+            <a href="${q.pdfUrl}" target="_blank" rel="noopener" class="nuq-btn nuq-btn--view">
+              ${VIEW_SVG}
+              <span>View</span>
+            </a>
+            <a href="${q.pdfUrl}" download="${q.fileName}" class="nuq-btn nuq-btn--download">
+              ${DL_SVG}
+              <span>Download</span>
+            </a>
+          </div>
         </div>
       `).join("");
     }
 
-    function showSubjectsView() {
-      document.getElementById("questionsView").style.display = "none";
-      document.getElementById("subjectsView").style.display = "block";
+    function backToSubjects() {
+      document.getElementById("nuqQuestionsSection").style.display = "none";
+      document.getElementById("nuqSubjectsSection").style.display = "block";
     }
 
-    renderSubjects();
+    renderSubjectsGrid();
   </script>
 
 </body>
