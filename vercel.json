@@ -64,6 +64,10 @@
       "dest": "/syllabus/$1"
     },
     {
+      "src": "/nu-questions/(.*)",
+      "dest": "/nu-questions/$1"
+    },
+    {
       "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|json|pdf|woff|woff2|ttf))",
       "dest": "/$1"
     },
