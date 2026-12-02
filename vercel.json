@@ -32,6 +32,10 @@
     {
       "src": "syllabus/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "nu-questions/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
