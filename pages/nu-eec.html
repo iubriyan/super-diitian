@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EEC NU Board Questions — Super DIITian</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    .site-header__logo {
+      height: 65px !important;
+      max-height: none !important;
+      width: auto !important;
+      object-fit: contain;
+    }
+
+    .nuq-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 55%, #ecfeff 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .nuq-banner__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nuq-banner__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .nuq-banner__title {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .nuq-sub-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nuq-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nuq-back-link:hover {
+      background: #f1f5f9;
+    }
+
+    .nuq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .nuq-card {
+      --accent: #16a34a;
+      --accent-soft: #f0fdf4;
+      --accent-border: #dcfce7;
+      background: linear-gradient(165deg, #ffffff 0%, var(--accent-soft) 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nuq-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .nuq-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .nuq-year-badge {
+      min-width: 56px;
+      height: 46px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .nuq-card__title {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .nuq-card__sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.42;
+    }
+
+    .nuq-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nuq-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nuq-btn--view {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent-border);
+    }
+
+    .nuq-btn--view:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .nuq-btn--download {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .nuq-btn--download:hover {
+      filter: brightness(0.94);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;"
+      title="Dashboard">
+      <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Super DIITian logo">
+    </div>
+  </header>
+
+  <div class="hub-container">
+    <button type="button" class="hub-back-btn" onclick="window.location.href='../index.html'">
+      &larr; Back to Dashboard
+    </button>
+
+    <div class="hub-panel">
+      <div class="nuq-banner">
+        <div class="nuq-banner__left">
+          <div class="nuq-banner__icon">EEC</div>
+          <h1 class="nuq-banner__title">Electrical and Electronic Circuit — NU Questions</h1>
+        </div>
+      </div>
+
+      <div class="nuq-sub-nav">
+        <a href="nu-questions.html" class="nuq-back-link">&larr; All Subjects</a>
+        <span style="font-size: 0.82rem; font-weight: 700; color: #475569;">Latest to Oldest (2025 &rarr; 2018)</span>
+      </div>
+
+      <div class="nuq-grid" id="eecQuestionsGrid"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Built for <strong>DIIT CSE 26th Batch</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 Super DIITian. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const EEC_QUESTIONS = [
+      { year: 2018, label: "NU Board Question 2018", pdfUrl: "../nu-questions/eec/eec_2018.pdf", fileName: "eec_2018.pdf" },
+      { year: 2019, label: "NU Board Question 2019", pdfUrl: "../nu-questions/eec/eec_2019.pdf", fileName: "eec_2019.pdf" },
+      { year: 2020, label: "NU Board Question 2020", pdfUrl: "../nu-questions/eec/eec_2020.pdf", fileName: "eec_2020.pdf" },
+      { year: 2021, label: "NU Board Question 2021", pdfUrl: "../nu-questions/eec/eec_2021.pdf", fileName: "eec_2021.pdf" },
+      { year: 2022, label: "NU Board Question 2022", pdfUrl: "../nu-questions/eec/eec_2022.pdf", fileName: "eec_2022.pdf" },
+      { year: 2023, label: "NU Board Question 2023", pdfUrl: "../nu-questions/eec/eec_2023.pdf", fileName: "eec_2023.pdf" },
+      { year: 2024, label: "NU Board Question 2024", pdfUrl: "../nu-questions/eec/eec_2024.pdf", fileName: "eec_2024.pdf" },
+      { year: 2025, label: "NU Board Question 2025", pdfUrl: "../nu-questions/eec/eec_2025.pdf", fileName: "eec_2025.pdf" }
+    ];
+
+    const VIEW_SVG = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+
+    const DL_SVG = `
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    `;
+
+    function renderEecQuestions() {
+      const grid = document.getElementById("eecQuestionsGrid");
+      if (!grid) return;
+
+      const sorted = [...EEC_QUESTIONS].sort((a, b) => b.year - a.year);
+
+      grid.innerHTML = sorted.map((q) => `
+        <div class="nuq-card">
+          <div class="nuq-card__top">
+            <div class="nuq-year-badge">${q.year}</div>
+            <div>
+              <h2 class="nuq-card__title">EEC — ${q.year}</h2>
+              <p class="nuq-card__sub">${q.label}</p>
+            </div>
+          </div>
+          <div class="nuq-actions">
+            <a href="${q.pdfUrl}" target="_blank" rel="noopener" class="nuq-btn nuq-btn--view">
+              ${VIEW_SVG}
+              <span>View</span>
+            </a>
+            <a href="${q.pdfUrl}" download="${q.fileName}" class="nuq-btn nuq-btn--download">
+              ${DL_SVG}
+              <span>Download</span>
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderEecQuestions();
+  </script>
+
+</body>
+
+</html>
