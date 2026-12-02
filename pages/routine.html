@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,373 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    .site-header__logo {
+      height: 65px !important;
+      max-height: none !important;
+      width: auto !important;
+      object-fit: contain;
+    }
+
+    .rt-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #312e81 100%);
+      border: 1.5px solid #4338ca;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 28px rgba(30, 27, 75, 0.22);
+    }
+
+    .rt-hero::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, rgba(251, 191, 36, 0) 70%);
+      pointer-events: none;
+    }
+
+    .rt-hero__left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .rt-hero__icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.35);
+    }
+
+    .rt-hero__eyebrow {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    .rt-hero__title {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .rt-hero__badge {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fef3c7;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .live-tracker-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+    }
+
+    .rt-tracker__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .rt-tracker__badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .rt-tracker__badge.is-live {
+      background: #059669;
+    }
+
+    .rt-tracker__badge.is-off {
+      background: #475569;
+    }
+
+    .rt-tracker__room {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #3730a3;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .rt-tracker__main {
+      margin: 4px 0 2px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .rt-tracker__sub {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .routine-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-switch-group {
+      display: inline-flex;
+      background: #eef2ff;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1.5px solid #c7d2fe;
+      gap: 4px;
+    }
+
+    .sec-tab-btn {
+      border: none;
+      background: transparent;
+      color: #3730a3;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 7px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sec-tab-btn.is-active {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .download-routine-btn {
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.24);
+    }
+
+    /* মোবাইলে দ্রুত দিন বেছে নেওয়ার পিল বার */
+    .rt-day-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .rt-day-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rt-day-pill {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .rt-day-pill.is-active {
+      background: #0f172a;
+      color: #fde68a;
+      border-color: #0f172a;
+    }
+
+    .rt-days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .rt-day-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rt-day-card.is-today {
+      border-color: #4f46e5;
+      background: linear-gradient(160deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.12);
+    }
+
+    .rt-day-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .rt-day-card__name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .rt-today-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+    }
+
+    .rt-slot-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 11px 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rt-slot-item.is-lab {
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      border-color: #6ee7b7;
+    }
+
+    .rt-slot-item.is-now {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .rt-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rt-slot-time {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .rt-slot-room {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .rt-slot-item.is-lab .rt-slot-room {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .rt-slot-sub {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.32;
+    }
+
+    .rt-slot-ct {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    @media (max-width: 600px) {
+      .rt-hero__badge {
+        display: none;
+      }
+
+      .rt-hero__title {
+        font-size: 1.06rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="site-header">
-    <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;">
-      <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Logo">
+    <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;"
+      title="Dashboard">
+      <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Super DIITian logo">
     </div>
   </header>
 
@@ -22,30 +384,72 @@
     </button>
 
     <div class="hub-panel">
-      <h2>Class Routine — CSE 26th Batch</h2>
-      
+      <div class="rt-hero">
+        <div class="rt-hero__left">
+          <div class="rt-hero__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <span class="rt-hero__eyebrow">DIIT CSE 26TH • 1ST SEM</span>
+            <h1 class="rt-hero__title">Class Routine</h1>
+          </div>
+        </div>
+        <span class="rt-hero__badge">Version 3</span>
+      </div>
+
       <div id="routineLiveTracker" class="live-tracker-card"></div>
 
       <div class="routine-controls">
         <div class="section-switch-group">
-          <button id="secBtnA" class="sec-tab-btn is-active" onclick="renderRoutineView('A')">Section A</button>
-          <button id="secBtnB" class="sec-tab-btn" onclick="renderRoutineView('B')">Section B</button>
+          <button type="button" id="secBtnA" class="sec-tab-btn is-active" onclick="renderRoutineView('A')">Section A</button>
+          <button type="button" id="secBtnB" class="sec-tab-btn" onclick="renderRoutineView('B')">Section B</button>
         </div>
-        <button class="download-routine-btn" onclick="downloadRoutineJPG()">
-          Save Routine (JPG)
+        <button type="button" class="download-routine-btn" onclick="downloadRoutineJPG()">
+          Save JPG
         </button>
+      </div>
+
+      <div class="rt-day-pills" id="routineDayPills">
+        <button type="button" class="rt-day-pill is-active" data-day="ALL" onclick="selectRoutineDay('ALL')">All Days</button>
+        <button type="button" class="rt-day-pill" data-day="0" onclick="selectRoutineDay(0)">SUN</button>
+        <button type="button" class="rt-day-pill" data-day="1" onclick="selectRoutineDay(1)">MON</button>
+        <button type="button" class="rt-day-pill" data-day="2" onclick="selectRoutineDay(2)">TUE</button>
+        <button type="button" class="rt-day-pill" data-day="3" onclick="selectRoutineDay(3)">WED</button>
       </div>
 
       <div id="routineCardsList"></div>
     </div>
   </div>
 
-  <!-- রুটিন ডেটা এবং স্ক্রিপ্ট লিংক -->
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Built for <strong>DIIT CSE 26th Batch</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 Super DIITian. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
   <script>
     const FACULTY = {
-      PB: "Poly Bhoumik", MZH: "Md. Zakir Hossain", SR: "Saidur Rahman",
-      MIH: "Md. Imran Hossain", MMR: "Md. Mushfiqur Rahaman", RKD: "Ramen Kumar Das",
-      PRM: "Md. Parvezur Rahman Mahin", MFO: "Mubtasim Fuad Opee", SQ: "Sabrina Quadir", FP: "Farjana Parvin"
+      PB: { code: "PB", name: "Poly Bhoumik" },
+      MZH: { code: "MZH", name: "Md Zakir Hossain" },
+      SR: { code: "SR", name: "Saidur Rahman" },
+      MIH: { code: "MIH", name: "Md. Imran Hossain" },
+      MMR: { code: "MMR", name: "Md. Mushfiqur Rahaman" },
+      RKD: { code: "RKD", name: "Ramen Kumar Das" },
+      PRM: { code: "PRM", name: "Md. Parvezur Rahman Mahin" },
+      MFO: { code: "MFO", name: "Mubtasim Fuad Opee" },
+      SQ: { code: "SQ", name: "Sabrina Quadir" },
+      FP: { code: "FP", name: "Farjana Parvin" },
+      TS: { code: "TS", name: "Tanzum Sultana" }
     };
 
     const ROUTINE_DATA = {
@@ -53,35 +457,139 @@
         room: "704",
         days: [
           {
-            name: "Sunday", dayIdx: 0,
+            name: "Sunday",
+            shortName: "SUN",
+            dayIdx: 0,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Calculus", teacher: FACULTY.MZH, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Structured Programming", teacher: FACULTY.PB, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Structured Programming Lab", teacher: FACULTY.PB, isLab: true }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "Structured Programming Language",
+                room: "714",
+                teacher: FACULTY.PB,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Structured Programming Language Lab",
+                room: "714",
+                teacher: FACULTY.PB,
+                isLab: true
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Calculus",
+                room: "704",
+                teacher: FACULTY.MZH,
+                isLab: false
+              }
             ]
           },
           {
-            name: "Monday", dayIdx: 1,
+            name: "Monday",
+            shortName: "MON",
+            dayIdx: 1,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Calculus", teacher: FACULTY.MZH, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Electrical & Electronic Circuit", teacher: FACULTY.RKD, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "English", teacher: FACULTY.SQ, isLab: false }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "Calculus",
+                room: "704",
+                teacher: FACULTY.MZH,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Electrical and Electronic Circuit",
+                room: "704",
+                teacher: FACULTY.TS,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "English",
+                room: "704",
+                teacher: FACULTY.SQ,
+                isLab: false
+              }
             ]
           },
           {
-            name: "Tuesday", dayIdx: 2,
+            name: "Tuesday",
+            shortName: "TUE",
+            dayIdx: 2,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Electrical & Electronic Circuit", teacher: FACULTY.RKD, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Physics", teacher: FACULTY.MFO, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Electrical & Electronic Circuit Lab", teacher: FACULTY.SR, isLab: true }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "Physics",
+                room: "704",
+                teacher: FACULTY.MFO,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Structured Programming Language",
+                room: "704",
+                teacher: FACULTY.PB,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Electrical and Electronic Circuit Lab",
+                room: "713",
+                teacher: FACULTY.SR,
+                isLab: true
+              }
             ]
           },
           {
-            name: "Wednesday", dayIdx: 3,
+            name: "Wednesday",
+            shortName: "WED",
+            dayIdx: 3,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "English", teacher: FACULTY.SQ, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Structured Programming", teacher: FACULTY.PB, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Physics", teacher: FACULTY.MFO, isLab: false }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "English",
+                room: "704",
+                teacher: FACULTY.SQ,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Electrical and Electronic Circuit",
+                room: "704",
+                teacher: FACULTY.TS,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Physics",
+                room: "704",
+                teacher: FACULTY.MFO,
+                isLab: false
+              }
             ]
           }
         ]
@@ -90,46 +598,152 @@
         room: "706",
         days: [
           {
-            name: "Sunday", dayIdx: 0,
+            name: "Sunday",
+            shortName: "SUN",
+            dayIdx: 0,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Physics", teacher: FACULTY.PRM, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Electrical & Electronic Circuit", teacher: FACULTY.SR, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Calculus", teacher: FACULTY.MIH, isLab: false }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "Physics",
+                room: "706",
+                teacher: FACULTY.PRM,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Calculus",
+                room: "706",
+                teacher: FACULTY.MIH,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Electrical and Electronic Circuit",
+                room: "706",
+                teacher: FACULTY.SR,
+                isLab: false
+              }
             ]
           },
           {
-            name: "Monday", dayIdx: 1,
+            name: "Monday",
+            shortName: "MON",
+            dayIdx: 1,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "English", teacher: FACULTY.FP, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Calculus", teacher: FACULTY.MIH, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Electrical & Electronic Circuit Lab", teacher: FACULTY.SR, isLab: true }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "English",
+                room: "706",
+                teacher: FACULTY.FP,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Calculus",
+                room: "706",
+                teacher: FACULTY.MIH,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Electrical and Electronic Circuit Lab",
+                room: "713",
+                teacher: FACULTY.SR,
+                isLab: true
+              }
             ]
           },
           {
-            name: "Tuesday", dayIdx: 2,
+            name: "Tuesday",
+            shortName: "TUE",
+            dayIdx: 2,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Electrical & Electronic Circuit", teacher: FACULTY.SR, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "Structured Programming", teacher: FACULTY.MMR, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Physics", teacher: FACULTY.PRM, isLab: false }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "Structured Programming Language",
+                room: "706",
+                teacher: FACULTY.MMR,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Electrical and Electronic Circuit",
+                room: "706",
+                teacher: FACULTY.SR,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Physics",
+                room: "706",
+                teacher: FACULTY.PRM,
+                isLab: false
+              }
             ]
           },
           {
-            name: "Wednesday", dayIdx: 3,
+            name: "Wednesday",
+            shortName: "WED",
+            dayIdx: 3,
             classes: [
-              { time: "11:40 AM - 12:50 PM", startM: 700, endM: 770, subject: "Structured Programming", teacher: FACULTY.MMR, isLab: false },
-              { time: "12:50 PM - 02:00 PM", startM: 770, endM: 840, subject: "English", teacher: FACULTY.FP, isLab: false },
-              { time: "02:20 PM - 03:30 PM", startM: 860, endM: 930, subject: "Structured Programming Lab", teacher: FACULTY.MMR, isLab: true }
+              {
+                time: "11:40 AM - 12:50 PM",
+                startM: 700,
+                endM: 770,
+                subject: "English",
+                room: "706",
+                teacher: FACULTY.FP,
+                isLab: false
+              },
+              {
+                time: "12:50 PM - 02:00 PM",
+                startM: 770,
+                endM: 840,
+                subject: "Structured Programming Language",
+                room: "706",
+                teacher: FACULTY.MMR,
+                isLab: false
+              },
+              {
+                time: "02:30 PM - 03:40 PM",
+                startM: 870,
+                endM: 940,
+                subject: "Structured Programming Language Lab",
+                room: "714",
+                teacher: FACULTY.MMR,
+                isLab: true
+              }
             ]
           }
         ]
       }
     };
   </script>
+
   <script src="../js/routine.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      renderRoutineView('A');
+    document.addEventListener("DOMContentLoaded", () => {
+      renderRoutineView("A");
     });
   </script>
 </body>
+
 </html>

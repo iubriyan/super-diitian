@@ -261,3 +261,211 @@ window.downloadRoutineJPG = function() {
     }
   }, "image/jpeg", 0.98);
 };
+/* ============================================================
+   Super DIITian — Mobile-First Routine Controller
+   ============================================================ */
+
+let activeRoutineSection = "A";
+let activeRoutineDayFilter = "ALL";
+
+function formatTeacher(t) {
+  if (!t) return "";
+  if (typeof t === "string") return t;
+  return `${t.name} (${t.code})`;
+}
+
+function updateRoutineTracker(sectionKey) {
+  const trackerEl = document.getElementById("routineLiveTracker");
+  if (!trackerEl || typeof ROUTINE_DATA === "undefined") return;
+
+  const sec = ROUTINE_DATA[sectionKey] || ROUTINE_DATA.A;
+  const now = new Date();
+  const dayIdx = now.getDay();
+  const totalMins = now.getHours() * 60 + now.getMinutes();
+  const todayObj = sec.days.find((d) => d.dayIdx === dayIdx);
+
+  if (!todayObj) {
+    trackerEl.innerHTML = `
+      <div class="rt-tracker__top">
+        <span class="rt-tracker__badge is-off">NO CLASS TODAY</span>
+        <span class="rt-tracker__room">Sec ${sectionKey} • Room ${sec.room}</span>
+      </div>
+      <p class="rt-tracker__main">আজ কোনো নির্ধারিত ক্লাস নেই</p>
+      <p class="rt-tracker__sub">পরবর্তী ক্লাস শুরু হবে Sunday, 11:40 AM থেকে।</p>
+    `;
+    return;
+  }
+
+  let running = null;
+  let upcoming = null;
+
+  for (const c of todayObj.classes) {
+    if (totalMins >= c.startM && totalMins < c.endM) {
+      running = c;
+      break;
+    }
+    if (!upcoming && totalMins < c.startM) {
+      upcoming = c;
+    }
+  }
+
+  if (running) {
+    const left = running.endM - totalMins;
+    trackerEl.innerHTML = `
+      <div class="rt-tracker__top">
+        <span class="rt-tracker__badge is-live">LIVE CLASS</span>
+        <span class="rt-tracker__room">Room ${running.room || sec.room} • Sec ${sectionKey}</span>
+      </div>
+      <p class="rt-tracker__main">${running.subject}</p>
+      <p class="rt-tracker__sub">${formatTeacher(running.teacher)} • বাকি ${left} মি. (${running.time})</p>
+    `;
+    return;
+  }
+
+  if (upcoming) {
+    const wait = upcoming.startM - totalMins;
+    trackerEl.innerHTML = `
+      <div class="rt-tracker__top">
+        <span class="rt-tracker__badge">NEXT CLASS</span>
+        <span class="rt-tracker__room">Room ${upcoming.room || sec.room} • Sec ${sectionKey}</span>
+      </div>
+      <p class="rt-tracker__main">${upcoming.subject}</p>
+      <p class="rt-tracker__sub">${wait} মি. পর (${upcoming.time}) • ${formatTeacher(upcoming.teacher)}</p>
+    `;
+    return;
+  }
+
+  trackerEl.innerHTML = `
+    <div class="rt-tracker__top">
+      <span class="rt-tracker__badge is-off">ALL DONE</span>
+      <span class="rt-tracker__room">Sec ${sectionKey} • Room ${sec.room}</span>
+    </div>
+    <p class="rt-tracker__main">আজকের (${todayObj.name}) সব ক্লাস শেষ</p>
+    <p class="rt-tracker__sub">পরের দিনের প্রথম ক্লাস 11:40 AM-এ।</p>
+  `;
+}
+
+function syncDayPills() {
+  document.querySelectorAll("#routineDayPills .rt-day-pill").forEach((pill) => {
+    const val = pill.dataset.day;
+    const isMatch = String(activeRoutineDayFilter) === String(val);
+    pill.classList.toggle("is-active", isMatch);
+  });
+}
+
+window.selectRoutineDay = function selectRoutineDay(dayVal) {
+  activeRoutineDayFilter = dayVal;
+  syncDayPills();
+  renderRoutineView(activeRoutineSection);
+};
+
+window.renderRoutineView = function renderRoutineView(sectionKey = "A") {
+  activeRoutineSection = sectionKey === "B" ? "B" : "A";
+  const sec = ROUTINE_DATA[activeRoutineSection];
+  const listEl = document.getElementById("routineCardsList");
+  const btnA = document.getElementById("secBtnA");
+  const btnB = document.getElementById("secBtnB");
+
+  if (btnA) btnA.classList.toggle("is-active", activeRoutineSection === "A");
+  if (btnB) btnB.classList.toggle("is-active", activeRoutineSection === "B");
+
+  syncDayPills();
+  updateRoutineTracker(activeRoutineSection);
+
+  if (!listEl || !sec) return;
+
+  const now = new Date();
+  const currentDayIdx = now.getDay();
+  const totalMins = now.getHours() * 60 + now.getMinutes();
+
+  const visibleDays =
+    activeRoutineDayFilter === "ALL"
+      ? sec.days
+      : sec.days.filter((d) => d.dayIdx === Number(activeRoutineDayFilter));
+
+  listEl.innerHTML = `
+    <div class="rt-days-grid">
+      ${visibleDays
+        .map((day) => {
+          const isToday = day.dayIdx === currentDayIdx;
+          const slots = day.classes
+            .map((cls) => {
+              const isNow = isToday && totalMins >= cls.startM && totalMins < cls.endM;
+              const labCls = cls.isLab ? "is-lab" : "";
+              const nowCls = isNow ? "is-now" : "";
+              const tagText = cls.isLab ? `LAB • R-${cls.room}` : `R-${cls.room || sec.room}`;
+
+              return `
+                <div class="rt-slot-item ${labCls} ${nowCls}">
+                  <div class="rt-slot-top">
+                    <span class="rt-slot-time">${cls.time}</span>
+                    <span class="rt-slot-room">${tagText}</span>
+                  </div>
+                  <h3 class="rt-slot-sub">${cls.subject}</h3>
+                  <div class="rt-slot-ct">${formatTeacher(cls.teacher)}</div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="rt-day-card ${isToday ? "is-today" : ""}">
+              <div class="rt-day-card__head">
+                <h2 class="rt-day-card__name">${day.name} (${day.shortName})</h2>
+                ${isToday ? `<span class="rt-today-badge">Today</span>` : ""}
+              </div>
+              ${slots}
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+};
+
+window.downloadRoutineJPG = function downloadRoutineJPG() {
+  const sec = ROUTINE_DATA[activeRoutineSection] || ROUTINE_DATA.A;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 920;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#1e1b4b";
+  ctx.fillRect(0, 0, canvas.width, 106);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 28px Arial, sans-serif";
+  ctx.fillText(`DIIT CSE 26th (1st Sem) — Section ${activeRoutineSection} Routine`, 36, 50);
+
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 16px Arial, sans-serif";
+  ctx.fillText(`Version 3 • Base Room ${sec.room}`, 36, 82);
+
+  let y = 148;
+  sec.days.forEach((day) => {
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 20px Arial, sans-serif";
+    ctx.fillText(`${day.name} (${day.shortName})`, 36, y);
+    y += 28;
+
+    day.classes.forEach((cls) => {
+      ctx.fillStyle = "#334155";
+      ctx.font = "16px Arial, sans-serif";
+      ctx.fillText(
+        `• [${cls.time}] ${cls.subject} (Room ${cls.room || sec.room}) — ${formatTeacher(cls.teacher)}`,
+        52,
+        y
+      );
+      y += 25;
+    });
+    y += 14;
+  });
+
+  const link = document.createElement("a");
+  link.download = `DIIT_CSE26_Section_${activeRoutineSection}_Routine.jpg`;
+  link.href = canvas.toDataURL("image/jpeg", 0.92);
+  link.click();
+};
