@@ -1,5 +1,5 @@
 /* ============================================================
-   CSE Rocks — Unified Header Across Inner Pages
+   CSE Rocks — Unified Header Across Inner Pages (Light Theme)
    ============================================================ */
 
 (function initCseRocksSharedHeader() {
@@ -19,48 +19,82 @@
     style.textContent = `
       header.site-header.cse-sub-header {
         width: 100%;
-        padding: 12px 18px 8px;
-        background: var(--line, #e2e8f0);
+        padding: 14px 18px 8px;
+        background: transparent !important;
         box-sizing: border-box;
       }
+
       .cse-sub-header__inner {
-        max-width: 1180px;
+        position: relative;
+        overflow: hidden;
+        max-width: 1100px;
         width: 100%;
         margin: 0 auto;
+        padding: 11px 20px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 52%, #eef4ff 100%);
+        border: 1.5px solid #cfe0f5;
+        box-shadow:
+          0 10px 24px rgba(15, 23, 42, 0.06),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 14px;
+        box-sizing: border-box;
       }
+
       .cse-sub-header__brand {
         display: inline-flex;
         align-items: center;
         text-decoration: none;
+        padding: 2px 4px;
+        border-radius: 12px;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       }
+
+      .cse-sub-header__brand:hover {
+        transform: translateY(-1px) scale(1.03);
+      }
+
       .cse-sub-header__logo {
-        height: 44px !important;
-        max-height: 44px !important;
+        height: 54px !important;
+        max-height: 54px !important;
         width: auto !important;
         object-fit: contain;
         display: block;
       }
+
       .cse-sub-header__greeting {
         font-size: 0.85rem;
         font-weight: 700;
-        color: #f8fafc;
-        background: #1e1b4b;
-        border: 1px solid #3730a3;
-        padding: 6px 13px;
+        color: #1e3a8a;
+        background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+        border: 1px solid #bfdbfe;
+        padding: 7px 15px;
         border-radius: 999px;
         white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
       }
-      @media (max-width: 480px) {
-        .cse-sub-header__logo {
-          height: 36px !important;
-          max-height: 36px !important;
+
+      @media (max-width: 520px) {
+        header.site-header.cse-sub-header {
+          padding: 10px 14px 6px;
         }
+
+        .cse-sub-header__inner {
+          padding: 9px 14px;
+          border-radius: 18px;
+          gap: 10px;
+        }
+
+        .cse-sub-header__logo {
+          height: 44px !important;
+          max-height: 44px !important;
+        }
+
         .cse-sub-header__greeting {
-          font-size: 0.78rem;
+          font-size: 0.76rem;
           padding: 5px 11px;
         }
       }
