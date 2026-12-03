@@ -1,10 +1,53 @@
 /* ============================================================
-   CSE Rocks — Time Greetings, V3 Class Schedule & Form Notice
+   CSE Rocks — Time Greetings, V3 Class Schedule & Expandable Notices
    ============================================================ */
 
-const CSE_ROCKS_NOTICES = [
-  "ফরম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর — ফরম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে",
-  "১০ ডিসেম্বরের মধ্যে ফরম ফিলাপ সম্পন্ন করুন • ফরম সংগ্রহ: ৬ তলার ডকুমেন্টস"
+const CSE_ROCKS_NOTICE_ITEMS = [
+  {
+    id: "form-fillup",
+    urgent: true,
+    tickerText:
+      "🚨 জরুরি নোটিশ (ফর্ম ফিলাপ): ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।",
+    title: "🚨 জরুরি নোটিশ — ফর্ম ফিলাপ",
+    lines: [
+      "<strong>লাস্ট ডেট:</strong> ১০ ডিসেম্বর",
+      "<strong>ফর্ম সংগ্রহ:</strong> ৬ তলার ডকুমেন্টস থেকে ফর্ম সংগ্রহ করতে হবে।"
+    ]
+  },
+  {
+    id: "presentation",
+    urgent: false,
+    tickerText:
+      "📌 Presentation — Date: 9.12.26 | Subjects: English & Physics",
+    title: "📌 Presentation",
+    lines: [
+      "<strong>Date:</strong> 9.12.26",
+      "<strong>Subjects:</strong> English &amp; Physics"
+    ]
+  },
+  {
+    id: "assignment",
+    urgent: false,
+    tickerText:
+      "📌 Assignment — SPL (8.12.26: Chapter 1, 2, 3, 4 — Last 5 years all board question) • English (23.12.26: 2 & 3 No question of last 10 years) • Physics (15.12.2026: Suggestion Question)",
+    title: "📌 Assignment",
+    subItems: [
+      "<strong>SPL:</strong> Date: 8.12.26 — Topic: Chapter 1, 2, 3, 4 — Last 5 years all board question",
+      "<strong>English:</strong> Date: 23.12.26 — Topic: 2 &amp; 3 No question of last 10 years",
+      "<strong>Physics:</strong> Date: 15.12.2026 — Topic: Suggestion Question"
+    ]
+  },
+  {
+    id: "eec-lab",
+    urgent: false,
+    tickerText:
+      "📌 EEC Lab Report — Date: 8.12.26 | Topic: Determination of Characteristic Curve of a Diode",
+    title: "📌 EEC Lab Report",
+    lines: [
+      "<strong>Date:</strong> 8.12.26",
+      "<strong>Topic:</strong> Determination of Characteristic Curve of a Diode"
+    ]
+  }
 ];
 
 const CSE_ROCKS_SCHEDULE = {
@@ -62,6 +105,7 @@ const CSE_ROCKS_SCHEDULE = {
 
 let activeHomeSection = localStorage.getItem("cse_rocks_section") || "A";
 let isTodayListExpanded = false;
+let isNoticeBoardExpanded = false;
 
 function updateHeaderGreeting() {
   const el = document.getElementById("sdTimeGreeting");
@@ -81,8 +125,47 @@ function updateHeaderGreeting() {
 function renderNoticeTicker() {
   const track = document.getElementById("tsNoticeTrack");
   if (!track) return;
-  track.textContent = CSE_ROCKS_NOTICES.join("   •   ");
+  track.textContent = CSE_ROCKS_NOTICE_ITEMS.map((item) => item.tickerText).join("     •     ");
 }
+
+function renderExpandedNotices() {
+  const expandedEl = document.getElementById("tsNoticeExpanded");
+  const hintEl = document.getElementById("tsNoticeHint");
+  const barEl = document.getElementById("todayNoticeBar");
+  if (!expandedEl) return;
+
+  expandedEl.classList.toggle("is-open", isNoticeBoardExpanded);
+  if (barEl) barEl.setAttribute("aria-expanded", String(isNoticeBoardExpanded));
+  if (hintEl) hintEl.textContent = isNoticeBoardExpanded ? "Close ▴" : "Tap to view all ▾";
+
+  if (!isNoticeBoardExpanded) {
+    expandedEl.innerHTML = "";
+    return;
+  }
+
+  expandedEl.innerHTML = CSE_ROCKS_NOTICE_ITEMS.map((item) => {
+    const urgentClass = item.urgent ? "notice-detail-card--urgent" : "";
+    const linesHtml = Array.isArray(item.lines)
+      ? `<p class="notice-detail-card__body">${item.lines.join("<br>")}</p>`
+      : "";
+    const subItemsHtml = Array.isArray(item.subItems)
+      ? `<ul class="notice-detail-sublist">${item.subItems.map((li) => `<li>${li}</li>`).join("")}</ul>`
+      : "";
+
+    return `
+      <div class="notice-detail-card ${urgentClass}">
+        <h3 class="notice-detail-card__title">${item.title}</h3>
+        ${linesHtml}
+        ${subItemsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+window.toggleNoticeBoardExpand = function toggleNoticeBoardExpand() {
+  isNoticeBoardExpanded = !isNoticeBoardExpanded;
+  renderExpandedNotices();
+};
 
 function renderExpandedClasses(classes, totalMins) {
   const listEl = document.getElementById("tsDayClassesList");
@@ -229,6 +312,7 @@ window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
 function initCseRocksHome() {
   updateHeaderGreeting();
   renderNoticeTicker();
+  renderExpandedNotices();
   updateTodayStrip();
 
   setInterval(() => {

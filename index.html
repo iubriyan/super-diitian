@@ -51,7 +51,7 @@
       <a href="index.html" class="cse-header__brand" title="CSE Rocks">
         <img class="cse-header__logo" src="templates/cse-rocks.png" alt="CSE Rocks Logo">
       </a>
-      <span class="cse-header__greeting" id="sdTimeGreeting">Good Afternoon 👋</span>
+      <span class="cse-header__greeting" id="sdTimeGreeting">Good Evening 🌆</span>
     </div>
   </header>
 
@@ -88,13 +88,18 @@
           </div>
         </div>
 
-        <div class="today-notice-bar">
-          <span class="today-notice-bar__icon" aria-hidden="true">📢</span>
-          <div class="today-notice-bar__viewport">
-            <div class="today-notice-bar__track" id="tsNoticeTrack">
-              ফরম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর — ফরম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে
+        <div class="today-notice-bar" id="todayNoticeBar" role="button" tabindex="0"
+          aria-expanded="false" onclick="toggleNoticeBoardExpand()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNoticeBoardExpand();}">
+          <div class="today-notice-bar__top">
+            <span class="today-notice-bar__icon" aria-hidden="true">📢</span>
+            <div class="today-notice-bar__viewport">
+              <div class="today-notice-bar__track" id="tsNoticeTrack"></div>
             </div>
+            <span class="today-notice-bar__hint" id="tsNoticeHint">Tap to view all ▾</span>
           </div>
+
+          <div class="today-notice-expanded" id="tsNoticeExpanded" onclick="event.stopPropagation();"></div>
         </div>
       </section>
 
