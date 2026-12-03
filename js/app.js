@@ -1,578 +1,242 @@
 /* ============================================================
-   Super DIITian — Main App Initialization & Cover Maker Engine
+   CSE Rocks — Time Greetings, V3 Class Schedule & Form Notice
    ============================================================ */
 
-const DEFAULTS = {
-  deptName: 'Department of Computer Science and Engineering',
-  batchName: '26th Batch, 1st Semester',
-  courseCode: '510202',
-  courseTitle: 'Structured Programming Language Lab',
-  teacherName: 'Poly Bhoumik',
-  teacherTitle: 'Senior Lecturer',
-  teacherDept: 'Department of CSE, DIIT',
-  studentName: 'Iftekhar U. Bhuiyan',
-  studentSec: 'A',
-  studentId: '260013',
-  studentReg: '',
-};
-
-const FIELD_IDS = [
-  'deptName','batchName','courseCode','courseTitle',
-  'teacherName','teacherTitle','teacherDept',
-  'studentName','studentSec','studentId','studentReg'
+const CSE_ROCKS_NOTICES = [
+  "ফরম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর — ফরম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে",
+  "১০ ডিসেম্বরের মধ্যে ফরম ফিলাপ সম্পন্ন করুন • ফরম সংগ্রহ: ৬ তলার ডকুমেন্টস"
 ];
 
-function wrapText(ctx, text, maxWidth, font) {
-  ctx.font = font;
-  const words = String(text).split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [''];
-  const lines = [];
-  let current = words[0];
-  for (let i = 1; i < words.length; i++) {
-    const test = current + ' ' + words[i];
-    if (ctx.measureText(test).width <= maxWidth) {
-      current = test;
-    } else {
-      lines.push(current);
-      current = words[i];
+const CSE_ROCKS_SCHEDULE = {
+  A: {
+    baseRoom: "704",
+    days: {
+      0: [ // Sunday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "714", teacher: "Poly Bhoumik (PB)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Poly Bhoumik (PB)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" }
+      ],
+      1: [ // Monday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Calculus", room: "704", teacher: "Md Zakir Hossain (MZH)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" }
+      ],
+      2: [ // Tuesday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "704", teacher: "Poly Bhoumik (PB)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+      ],
+      3: [ // Wednesday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "704", teacher: "Sabrina Quadir (SQ)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "704", teacher: "Tanzum Sultana (TS)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "704", teacher: "Mubtasim Fuad Opee (MFO)" }
+      ]
     }
-  }
-  lines.push(current);
-  return lines;
-}
-
-function fitBlock(ctx, entries, boxPx, opts = {}) {
-  const lineHeightMult = opts.lineHeightMult || 1.22;
-  const gapPx = opts.gapPx ?? boxPx.height * 0.06;
-  const minFont = opts.minFontPx || 13;
-  const maxFont = opts.maxFontPx || 32;
-
-  let best = null;
-  for (let s = 1.0; s >= 0.22; s -= 0.02) {
-    let totalH = 0;
-    let ok = true;
-    const rendered = [];
-    for (const e of entries) {
-      if (!e.text) { 
-        rendered.push({ lines: [''], fs: 0, fontStr: '', lineH: 0 }); 
-        continue; 
-      }
-      const fs = Math.max(minFont, maxFont * s * (e.weight || 1));
-      const fontStr = `${e.bold ? 'bold ' : ''}${fs}px "Times New Roman", Times, serif`;
-      const lines = wrapText(ctx, e.text, boxPx.width, fontStr);
-      const lineH = fs * lineHeightMult;
-      rendered.push({ lines, fs, fontStr, lineH });
-      totalH += lines.length * lineH;
-      for (const ln of lines) {
-        if (ctx.measureText(ln).width > boxPx.width + 0.75) ok = false;
-      }
+  },
+  B: {
+    baseRoom: "706",
+    days: {
+      0: [ // Sunday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" }
+      ],
+      1: [ // Monday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Calculus", room: "706", teacher: "Md. Imran Hossain (MIH)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Electrical and Electronic Circuit Lab", room: "713", teacher: "Saidur Rahman (SR)" }
+      ],
+      2: [ // Tuesday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Electrical and Electronic Circuit", room: "706", teacher: "Saidur Rahman (SR)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Physics", room: "706", teacher: "Md. Parvezur Rahman Mahin (PRM)" }
+      ],
+      3: [ // Wednesday
+        { startM: 700, endM: 770, time: "11:40 AM - 12:50 PM", subject: "English", room: "706", teacher: "Farjana Parvin (FP)" },
+        { startM: 770, endM: 840, time: "12:50 PM - 02:00 PM", subject: "Structured Programming Language", room: "706", teacher: "Md. Mushfiqur Rahaman (MMR)" },
+        { startM: 870, endM: 940, time: "02:30 PM - 03:40 PM", subject: "Structured Programming Language Lab", room: "714", teacher: "Md. Mushfiqur Rahaman (MMR)" }
+      ]
     }
-    totalH += gapPx * Math.max(0, entries.length - 1);
-    if (ok && totalH <= boxPx.height) { best = rendered; break; }
-  }
-
-  if (!best) {
-    best = entries.map(e => {
-      if (!e.text) return { lines: [''], fs: 0, fontStr: '', lineH: 0 };
-      const fs = minFont * (e.weight || 1);
-      const fontStr = `${e.bold ? 'bold ' : ''}${fs}px "Times New Roman", Times, serif`;
-      return { lines: wrapText(ctx, e.text, boxPx.width, fontStr), fs, fontStr, lineH: fs * lineHeightMult };
-    });
-  }
-  return { rendered: best, gapPx };
-}
-
-function drawFittedBlock(ctx, entries, boxPx, opts = {}) {
-  const { rendered, gapPx } = fitBlock(ctx, entries, boxPx, opts);
-  const align = opts.align || 'center';
-  let totalH = 0;
-  rendered.forEach((r, i) => { 
-    totalH += r.lines.length * r.lineH; 
-    if (i > 0 && r.fs > 0) totalH += gapPx; 
-  });
-
-  let cursorY = boxPx.y + (boxPx.height - totalH) / 2;
-  const textX = align === 'center' ? boxPx.x + boxPx.width / 2 : boxPx.x;
-
-  ctx.textAlign = align === 'center' ? 'center' : 'left';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#111111';
-
-  rendered.forEach((r) => {
-    if (!r.fs) return;
-    ctx.font = r.fontStr;
-    r.lines.forEach(line => {
-      cursorY += r.lineH;
-      ctx.fillText(line, textX, cursorY - (r.lineH - r.fs) / 2.6);
-    });
-  });
-}
-
-function pctBox(zone) {
-  return {
-    x: (zone.xPct / 100) * CANVAS_W,
-    y: (zone.yPct / 100) * CANVAS_H,
-    width: (zone.wPct / 100) * CANVAS_W,
-    height: (zone.hPct / 100) * CANVAS_H,
-  };
-}
-
-const imageCache = {};
-function loadImage(src) {
-  if (imageCache[src]) return imageCache[src];
-  const p = new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = (err) => {
-      delete imageCache[src];
-      reject(err);
-    };
-    img.src = src;
-  });
-  imageCache[src] = p;
-  return p;
-}
-
-let selectedTemplateId = TEMPLATES[0].id;
-let renderQueued = false;
-let isEecUnlocked = false;
-
-function getTemplate(id) { return TEMPLATES.find(t => t.id === id) || TEMPLATES[0]; }
-
-function getInputValue(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : '';
-}
-
-function collectData() {
-  return {
-    deptName: getInputValue('deptName'),
-    batchName: getInputValue('batchName'),
-    courseCode: getInputValue('courseCode'),
-    courseTitle: getInputValue('courseTitle'),
-    teacherName: getInputValue('teacherName'),
-    teacherTitle: getInputValue('teacherTitle'),
-    teacherDept: getInputValue('teacherDept'),
-    studentName: getInputValue('studentName'),
-    studentSecVal: getInputValue('studentSec'),
-    studentIdVal: getInputValue('studentId'),
-    studentRegVal: getInputValue('studentReg'),
-  };
-}
-
-async function renderTemplate(ctx, templateId, data) {
-  const tpl = getTemplate(templateId);
-  const img = await loadImage(tpl.file);
-
-  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-  ctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
-
-  const z = tpl.zones;
-
-  if (!tpl.fixed) {
-    drawFittedBlock(ctx, [
-      { text: data.deptName, bold: true, weight: 1.12 },
-      { text: data.batchName, bold: true, weight: 0.9 },
-    ], pctBox(z.deptBatch), { maxFontPx: CANVAS_W * 0.034, minFontPx: 16, align: z.deptBatch.align });
-
-    const codeLine = data.courseCode ? `Course Code: ${data.courseCode}` : '';
-    const titleLine = data.courseTitle ? `Title: ${data.courseTitle}` : '';
-    drawFittedBlock(ctx, [
-      { text: codeLine, bold: false, weight: 1 },
-      { text: titleLine, bold: false, weight: 1 },
-    ], pctBox(z.course), { maxFontPx: CANVAS_W * 0.0285, minFontPx: 15, align: z.course.align });
-
-    drawFittedBlock(ctx, [
-      { text: data.teacherName, bold: true, weight: 1.0 },
-      { text: data.teacherTitle, bold: false, weight: 0.88 },
-      { text: data.teacherDept, bold: false, weight: 0.88 },
-    ], pctBox(z.teacher), { maxFontPx: CANVAS_W * 0.026, minFontPx: 13, align: z.teacher.align });
-  }
-
-  const sectionLine = data.studentSecVal ? `Section: ${data.studentSecVal}` : '';
-  const idLine = data.studentIdVal ? `ID No: ${data.studentIdVal}` : '';
-  const regLine = `Reg No: ${data.studentRegVal || ''}`;
-  
-  drawFittedBlock(ctx, [
-    { text: data.studentName, bold: true, weight: 1.0 },
-    { text: sectionLine, bold: false, weight: 0.88 },
-    { text: idLine, bold: false, weight: 0.88 },
-    { text: regLine, bold: false, weight: 0.88 },
-  ], pctBox(z.student), { maxFontPx: CANVAS_W * 0.026, minFontPx: 13, align: z.student.align });
-}
-
-function scheduleRender() {
-  if (renderQueued) return;
-  renderQueued = true;
-
-  requestAnimationFrame(async () => {
-    renderQueued = false;
-    const canvas = document.getElementById('previewCanvas');
-    if (!canvas) return;
-
-    if (canvas.width !== CANVAS_W) canvas.width = CANVAS_W;
-    if (canvas.height !== CANVAS_H) canvas.height = CANVAS_H;
-
-    const ctx = canvas.getContext('2d');
-    const loading = document.getElementById('canvasLoading');
-    try {
-      await renderTemplate(ctx, selectedTemplateId, collectData());
-      if (loading) loading.hidden = true;
-    } catch (err) {
-      console.error('Render failed:', err);
-    }
-  });
-}
-
-function updateFixedState() {
-  const tpl = getTemplate(selectedTemplateId);
-  const detailsPanel = document.getElementById('detailsPanel');
-  const teacherSection = document.getElementById('teacherSection');
-  const fixedNote = document.getElementById('fixedNote');
-  const generalFieldIds = ['deptName', 'batchName', 'courseCode', 'courseTitle', 'teacherName', 'teacherTitle', 'teacherDept'];
-
-  const isFixed = !!tpl.fixed;
-  if (fixedNote) fixedNote.hidden = !isFixed;
-  if (teacherSection) teacherSection.style.display = isFixed ? 'none' : '';
-
-  generalFieldIds.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      const fieldBox = el.closest('.field');
-      if (fieldBox) fieldBox.style.display = isFixed ? 'none' : '';
-    }
-  });
-
-  if (detailsPanel) detailsPanel.classList.toggle('is-fixed', isFixed);
-}
-
-function selectTemplate(tplId) {
-  selectedTemplateId = tplId;
-  const grid = document.getElementById('templateGrid');
-  if (grid) {
-    grid.querySelectorAll('.template-card').forEach(c => {
-      const isSelected = c.getAttribute('data-id') === tplId;
-      c.classList.toggle('is-selected', isSelected);
-      c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-    });
-  }
-  updateFixedState();
-  const loading = document.getElementById('canvasLoading');
-  if (loading) loading.hidden = false;
-  scheduleRender();
-}
-
-function buildTemplateGrid() {
-  const grid = document.getElementById('templateGrid');
-  if (!grid) return;
-  grid.innerHTML = '';
-
-  TEMPLATES.forEach(tpl => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `template-card ${tpl.isPremium && !isEecUnlocked ? 'is-premium' : ''}`;
-    btn.setAttribute('data-id', tpl.id);
-    btn.setAttribute('aria-pressed', tpl.id === selectedTemplateId ? 'true' : 'false');
-    if (tpl.id === selectedTemplateId) btn.classList.add('is-selected');
-
-    let badgeHtml = '';
-    if (tpl.isPremium && !isEecUnlocked) {
-      badgeHtml = '<span class="premium-badge">👑 PRO</span>';
-    } else if (tpl.fixed) {
-      badgeHtml = '<span class="template-card__badge">Fixed</span>';
-    }
-
-    btn.innerHTML = `
-      <span class="template-card__clip" aria-hidden="true"></span>
-      ${badgeHtml}
-      <span class="template-card__frame">
-        <img src="${tpl.file}" alt="${tpl.label} cover design" loading="lazy" onerror="this.src='https://i.postimg.cc/ryft4CT4/White-and-Purple-Flower-Logo.jpg'">
-      </span>
-      <span class="template-card__label">${tpl.label}</span>
-    `;
-
-    btn.addEventListener('click', (e) => {
-      if (tpl.isPremium && !isEecUnlocked) {
-        e.preventDefault();
-        openBkashModal();
-        return;
-      }
-      selectTemplate(tpl.id);
-    });
-
-    grid.appendChild(btn);
-  });
-}
-
-function loadFormData() {
-  FIELD_IDS.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    const saved = localStorage.getItem(STORAGE_PREFIX + id);
-    if (saved !== null && saved !== '') {
-      el.value = (id === 'studentName') ? formatStudentName(saved) : saved;
-    } else {
-      el.value = DEFAULTS[id] || '';
-    }
-  });
-}
-
-function wireForm() {
-  FIELD_IDS.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    el.addEventListener('input', () => {
-      localStorage.setItem(STORAGE_PREFIX + id, el.value);
-      scheduleRender();
-    });
-  });
-
-  const resetBtn = document.getElementById('resetBtn') || document.querySelector('.reset-link');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      FIELD_IDS.forEach(id => {
-        localStorage.removeItem(STORAGE_PREFIX + id);
-        const el = document.getElementById(id);
-        if (el) el.value = DEFAULTS[id] || '';
-      });
-      scheduleRender();
-    });
-  }
-}
-
-function wireDownload() {
-  const btn = document.getElementById('downloadBtn');
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    const canvas = document.getElementById('previewCanvas');
-    if (!canvas) return;
-
-    btn.disabled = true;
-    const originalLabel = btn.innerHTML;
-    btn.innerHTML = 'Generating...';
-
-    canvas.toBlob((blob) => {
-      if (!blob) { 
-        btn.disabled = false; 
-        btn.innerHTML = originalLabel;
-        return; 
-      }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `super-diitian-cover-${selectedTemplateId}-${stamp}.jpg`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      btn.disabled = false;
-      btn.innerHTML = originalLabel;
-    }, 'image/jpeg', 0.97);
-  });
-}
-
-function blockEvent(e) { e.preventDefault(); }
-function protectTemplateImages() {
-  const templateImages = document.querySelectorAll('.template-card img');
-  templateImages.forEach(img => {
-    img.removeEventListener('contextmenu', blockEvent);
-    img.addEventListener('contextmenu', blockEvent);
-    img.removeEventListener('dragstart', blockEvent);
-    img.addEventListener('dragstart', blockEvent);
-  });
-}
-
-const bkashModal = document.getElementById("bkash-modal");
-const bkashCloseBtn = document.getElementById("bkash-close-btn");
-const bkashPayBtn = document.getElementById("bkash-pay-btn");
-const bkashEnjoyBtn = document.getElementById("bkash-enjoy-btn");
-const bkashMainView = document.getElementById("bkash-main-view");
-const bkashLoadingView = document.getElementById("bkash-loading-view");
-const bkashSuccessView = document.getElementById("bkash-success-view");
-
-function openBkashModal() {
-  if (!bkashModal) return;
-  bkashMainView.classList.remove("bkash-hidden");
-  bkashLoadingView.classList.add("bkash-hidden");
-  bkashSuccessView.classList.add("bkash-hidden");
-  bkashModal.classList.remove("bkash-hidden");
-}
-
-function closeBkashModal() {
-  if (bkashModal) bkashModal.classList.add("bkash-hidden");
-}
-
-if (bkashCloseBtn) bkashCloseBtn.onclick = closeBkashModal;
-
-if (bkashPayBtn) {
-  bkashPayBtn.onclick = () => {
-    bkashMainView.classList.add("bkash-hidden");
-    bkashLoadingView.classList.remove("bkash-hidden");
-
-    setTimeout(() => {
-      bkashLoadingView.classList.add("bkash-hidden");
-      bkashSuccessView.classList.remove("bkash-hidden");
-      isEecUnlocked = true;
-    }, 1500);
-  };
-}
-
-if (bkashEnjoyBtn) {
-  bkashEnjoyBtn.onclick = () => {
-    closeBkashModal();
-    buildTemplateGrid();
-    protectTemplateImages();
-    selectTemplate('t8');
-  };
-}
-
-window.navigateTo = function(viewKey, pushToHistory = true) {
-  const hubDashboard = document.getElementById("hubDashboard");
-  const hubCoverMaker = document.getElementById("hubCoverMaker");
-  const hubDetailView = document.getElementById("hubDetailView");
-  const titleEl = document.getElementById("hubViewTitle");
-  const contentEl = document.getElementById("hubViewContent");
-
-  if (!hubDashboard || !hubCoverMaker || !hubDetailView) return;
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  if (pushToHistory) {
-    history.pushState({ view: viewKey }, "", viewKey === 'dashboard' ? "#" : `#${viewKey}`);
-  }
-
-  if (viewKey === 'dashboard') {
-    hubDashboard.style.display = "block";
-    hubCoverMaker.style.display = "none";
-    hubDetailView.style.display = "none";
-    clearInterval(liveTimerInterval);
-    return;
-  }
-
-  hubDashboard.style.display = "none";
-
-  if (viewKey === 'coverMaker') {
-    hubCoverMaker.style.display = "block";
-    hubDetailView.style.display = "none";
-    scheduleRender();
-    return;
-  }
-
-  hubCoverMaker.style.display = "none";
-  hubDetailView.style.display = "block";
-
-  const modules = {
-    routine: {
-      title: "Class Routine — CSE 26th Batch",
-      content: `
-        <div id="routineLiveTracker" class="live-tracker-card"></div>
-
-        <div class="routine-controls">
-          <div class="section-switch-group">
-            <button id="secBtnA" class="sec-tab-btn is-active" onclick="renderRoutineView('A')">Section A</button>
-            <button id="secBtnB" class="sec-tab-btn" onclick="renderRoutineView('B')">Section B</button>
-          </div>
-          <button class="download-routine-btn" onclick="downloadRoutineJPG()">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Save Routine (JPG)
-          </button>
-        </div>
-
-        <div id="routineCardsList"></div>
-      `
-    },
-
-    students: {
-      title: "CSE 26th Batch Student Directory",
-      content: `
-        <div class="directory-header-box">
-          <div class="directory-search-wrapper">
-            <svg class="search-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="studentSearch" class="directory-search-input" placeholder="Search by name or roll number..." oninput="filterStudents()" />
-          </div>
-          <span class="directory-count-badge" id="studentTotalCount">76 Students</span>
-        </div>
-
-        <div class="students-card-grid" id="studentCardContainer"></div>
-      `
-    },
-
-    news: {
-      title: "Bangladesh Live News",
-      content: `
-        <div class="news-container">
-          <div class="news-categories-bar">
-            <button class="news-cat-btn is-active" onclick="fetchNews('politics', this)">🏛️ রাজনীতি</button>
-            <button class="news-cat-btn" onclick="fetchNews('technology', this)">💻 টেকনোলজি</button>
-            <button class="news-cat-btn" onclick="fetchNews('science', this)">🔬 বিজ্ঞান</button>
-            <button class="news-cat-btn" onclick="fetchNews('sports', this)">🏏 খেলাধুলা</button>
-          </div>
-          <div class="news-grid" id="newsGridContainer">
-            <div class="news-loading">📰 লাইভ নিউজ লোড হচ্ছে, একটু অপেক্ষা করুন...</div>
-          </div>
-        </div>
-      `
-    },
-
-    knowledge: {
-      title: "🧠 Daily Knowledge Hub",
-      content: `
-        <div class="knowledge-container">
-          <div class="knowledge-categories-bar">
-            <button class="k-cat-btn is-active" onclick="fetchKnowledge('science', 'বিজ্ঞান', this)">🔬 বিজ্ঞান</button>
-            <button class="k-cat-btn" onclick="fetchKnowledge('space', 'মহাকাশ', this)">🌌 মহাকাশ</button>
-            <button class="k-cat-btn" onclick="fetchKnowledge('knowledge', 'প্রযুক্তি', this)">💻 প্রযুক্তি</button>
-            <button class="k-cat-btn" onclick="fetchKnowledge('history', 'ইতিহাস', this)">🏛️ ইতিহাস</button>
-            <button class="k-cat-btn" onclick="fetchKnowledge('nature', 'প্রকৃতি ও প্রাণী', this)">🌿 প্রকৃতি</button>
-            <button class="k-cat-btn" onclick="fetchKnowledge('psychology', 'মনোবিজ্ঞান', this)">🧠 মনোবিজ্ঞান</button>
-          </div>
-          <div class="knowledge-grid" id="knowledgeCardContainer">
-            <div class="knowledge-loading">🧠 উইকিপিডিয়া থেকে র্যান্ডম জ্ঞান আহরণ করা হচ্ছে...</div>
-          </div>
-        </div>
-      `
-    }
-  };
-
-  const selected = modules[viewKey] || { title: "Portal Module", content: "" };
-  if (titleEl) titleEl.innerHTML = selected.title;
-  if (contentEl) contentEl.innerHTML = selected.content;
-
-  if (viewKey === 'routine') {
-    setTimeout(() => renderRoutineView('A'), 50);
-  }
-  if (viewKey === 'students') {
-    setTimeout(() => renderStudentCards(), 50);
-  }
-  if (viewKey === 'news') {
-    setTimeout(() => fetchNews('politics'), 50);
-  }
-  if (viewKey === 'knowledge') {
-    setTimeout(() => fetchKnowledge('science', 'বিজ্ঞান'), 50);
   }
 };
 
-window.addEventListener("popstate", (e) => {
-  if (e.state && e.state.view) {
-    navigateTo(e.state.view, false);
-  } else {
-    navigateTo("dashboard", false);
-  }
-});
+let activeHomeSection = localStorage.getItem("cse_rocks_section") || "A";
+let isTodayListExpanded = false;
 
-document.addEventListener('DOMContentLoaded', () => {
-  loadFormData();
-  buildTemplateGrid();
-  updateFixedState();
-  wireForm();
-  wireDownload();
-  protectTemplateImages();
-  wireCrGptWidget();
-  scheduleRender();
-  initSmartWeatherVibe();
+function updateHeaderGreeting() {
+  const el = document.getElementById("sdTimeGreeting");
+  if (!el) return;
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) {
+    el.textContent = "Good Morning ☀️";
+  } else if (h >= 12 && h < 17) {
+    el.textContent = "Good Afternoon 👋";
+  } else if (h >= 17 && h < 21) {
+    el.textContent = "Good Evening 🌆";
+  } else {
+    el.textContent = "Good Night 🌙";
+  }
+}
+
+function renderNoticeTicker() {
+  const track = document.getElementById("tsNoticeTrack");
+  if (!track) return;
+  track.textContent = CSE_ROCKS_NOTICES.join("   •   ");
+}
+
+function renderExpandedClasses(classes, totalMins) {
+  const listEl = document.getElementById("tsDayClassesList");
+  if (!listEl) return;
+
+  listEl.classList.toggle("is-open", isTodayListExpanded);
+  if (!isTodayListExpanded) {
+    listEl.innerHTML = "";
+    return;
+  }
+
+  if (!classes || !classes.length) {
+    listEl.innerHTML = `<div class="today-strip__row"><span>No scheduled classes today</span><span>Sun–Wed Active</span></div>`;
+    return;
+  }
+
+  listEl.innerHTML = classes
+    .map((c) => {
+      const isNow = totalMins >= c.startM && totalMins < c.endM;
+      return `
+        <div class="today-strip__row ${isNow ? "is-current" : ""}">
+          <span><strong>${c.subject}</strong> • Rm ${c.room}</span>
+          <span>${c.time}</span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function updateTodayStrip() {
+  const dotEl = document.getElementById("tsLiveDot");
+  const statusEl = document.getElementById("tsStatusLine");
+  const subjEl = document.getElementById("tsSubjectTitle");
+  const teacherEl = document.getElementById("tsTeacherLine");
+  const numEl = document.getElementById("tsTimerNum");
+  const unitEl = document.getElementById("tsTimerUnit");
+  const fillEl = document.getElementById("tsProgressFill");
+  const secBtn = document.getElementById("tsSectionToggle");
+
+  if (!statusEl || !subjEl) return;
+
+  if (secBtn) {
+    secBtn.textContent = `Sec ${activeHomeSection}`;
+  }
+
+  const now = new Date();
+  const dayIdx = now.getDay();
+  const totalMins = now.getHours() * 60 + now.getMinutes();
+  const secPack = CSE_ROCKS_SCHEDULE[activeHomeSection] || CSE_ROCKS_SCHEDULE.A;
+  const todayClasses = secPack.days[dayIdx] || [];
+
+  renderExpandedClasses(todayClasses, totalMins);
+
+  if (!todayClasses.length) {
+    if (dotEl) dotEl.className = "today-strip__dot is-off";
+    statusEl.textContent = `Off Day • Room ${secPack.baseRoom}`;
+    subjEl.textContent = "No Classes Scheduled Today";
+    if (teacherEl) teacherEl.textContent = "Next schedule starts Sunday at 11:40 AM";
+    if (numEl) numEl.textContent = "0";
+    if (unitEl) unitEl.textContent = "classes";
+    if (fillEl) fillEl.style.width = "0%";
+    return;
+  }
+
+  let liveCls = null;
+  let nextCls = null;
+
+  for (const c of todayClasses) {
+    if (totalMins >= c.startM && totalMins < c.endM) {
+      liveCls = c;
+      break;
+    }
+    if (!nextCls && totalMins < c.startM) {
+      nextCls = c;
+    }
+  }
+
+  if (liveCls) {
+    const elapsed = totalMins - liveCls.startM;
+    const duration = liveCls.endM - liveCls.startM;
+    const left = liveCls.endM - totalMins;
+    const pct = Math.min(100, Math.max(8, Math.round((elapsed / duration) * 100)));
+
+    if (dotEl) dotEl.className = "today-strip__dot";
+    statusEl.textContent = `Live Now • Room ${liveCls.room}`;
+    subjEl.textContent = liveCls.subject;
+    if (teacherEl) teacherEl.textContent = `${liveCls.teacher} • ${liveCls.time}`;
+
+    if (left >= 60) {
+      const hrs = Math.floor(left / 60);
+      const mins = left % 60;
+      if (numEl) numEl.textContent = `${hrs}h ${mins}m`;
+      if (unitEl) unitEl.textContent = "left";
+    } else {
+      if (numEl) numEl.textContent = `${left}`;
+      if (unitEl) unitEl.textContent = "mins left";
+    }
+
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    return;
+  }
+
+  if (nextCls) {
+    const wait = nextCls.startM - totalMins;
+    if (dotEl) dotEl.className = "today-strip__dot is-upcoming";
+    statusEl.textContent = `Upcoming • Room ${nextCls.room}`;
+    subjEl.textContent = nextCls.subject;
+    if (teacherEl) teacherEl.textContent = `${nextCls.teacher} • ${nextCls.time}`;
+
+    if (wait >= 60) {
+      const hrs = Math.floor(wait / 60);
+      const mins = wait % 60;
+      if (numEl) numEl.textContent = `${hrs}h ${mins}m`;
+      if (unitEl) unitEl.textContent = "to start";
+    } else {
+      if (numEl) numEl.textContent = `${wait}`;
+      if (unitEl) unitEl.textContent = "mins to start";
+    }
+
+    if (fillEl) fillEl.style.width = "16%";
+    return;
+  }
+
+  if (dotEl) dotEl.className = "today-strip__dot is-off";
+  statusEl.textContent = `Schedule Completed • Room ${secPack.baseRoom}`;
+  subjEl.textContent = "All Classes Completed Today";
+  if (teacherEl) teacherEl.textContent = "Next class day starts at 11:40 AM";
+  if (numEl) numEl.textContent = "Done";
+  if (unitEl) unitEl.textContent = "for today";
+  if (fillEl) fillEl.style.width = "100%";
+}
+
+window.toggleTodayScheduleList = function toggleTodayScheduleList() {
+  isTodayListExpanded = !isTodayListExpanded;
+  updateTodayStrip();
+};
+
+window.toggleHomeRoutineSection = function toggleHomeRoutineSection() {
+  activeHomeSection = activeHomeSection === "A" ? "B" : "A";
+  localStorage.setItem("cse_rocks_section", activeHomeSection);
+  updateTodayStrip();
+};
+
+function initCseRocksHome() {
+  updateHeaderGreeting();
+  renderNoticeTicker();
+  updateTodayStrip();
+
+  setInterval(() => {
+    updateHeaderGreeting();
+    updateTodayStrip();
+  }, 30000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCseRocksHome();
 });
