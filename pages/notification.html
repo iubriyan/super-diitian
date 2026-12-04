@@ -11,80 +11,233 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <style>
-    .notif-list {
+    .pro-hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #881337 65%, #e11d48 145%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .pro-hero-banner__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fecdd3;
+      margin: 0 0 4px 0;
+    }
+
+    .pro-hero-banner__title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .pro-hero-banner__sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #ffe4e6;
+    }
+
+    .pro-toolbar {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .notif-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .notif-card.is-urgent {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border-color: #fda4af;
-    }
-
-    .notif-top {
-      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pro-pills {
+      display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
     }
 
-    .notif-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .notif-card.is-urgent .notif-tag {
-      background: #be123c;
-      color: #ffffff;
-    }
-
-    .notif-deadline {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #be123c;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid #fecdd3;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .notif-card:not(.is-urgent) .notif-deadline {
-      color: #475569;
-      border-color: #cbd5e1;
+    .pro-pill-btn {
+      border: 1.5px solid #e2e8f0;
       background: #f8fafc;
+      color: #475569;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .notif-title {
-      margin: 0 0 6px 0;
-      font-size: 1.06rem;
+    .pro-pill-btn.is-active {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #e11d48;
+    }
+
+    .pro-action-btn {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pro-add-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pro-add-box.is-open {
+      display: block;
+    }
+
+    .pro-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .pro-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    .pro-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .pro-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-feature-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pro-feature-card::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      transform: rotate(16deg);
+      background: rgba(225, 29, 72, 0.08);
+      pointer-events: none;
+    }
+
+    .pro-feature-card.is-urgent {
+      border-color: #fda4af;
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+    }
+
+    .pro-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pro-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      flex-shrink: 0;
+    }
+
+    .pro-card-title {
+      margin: 0 0 5px 0;
+      font-size: 1rem;
       font-weight: 800;
       color: #0f172a;
     }
 
-    .notif-card.is-urgent .notif-title {
-      color: #9f1239;
+    .pro-card-desc {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.55;
     }
 
-    .notif-body {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: #334155;
+    .pro-meta-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #be123c;
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      padding: 5px 11px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .pro-btn-primary {
+      border: none;
+      background: #e11d48;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pro-btn-ghost {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -93,11 +246,38 @@
   <header class="site-header"></header>
 
   <div class="hub-container">
-    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Dashboard</a>
 
     <div class="hub-panel">
-      <h2>🔔 Notification — University Notices &amp; Deadlines</h2>
-      <div class="notif-list" id="notifListContainer"></div>
+      <div class="pro-hero-banner">
+        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Official Notice Board</p>
+        <h1 class="pro-hero-banner__title">Notifications &amp; Deadlines</h1>
+        <p class="pro-hero-banner__sub">ফর্ম ফিলাপ ও জরুরি ভার্সিটি নোটিশের আপডেট</p>
+      </div>
+
+      <div class="pro-toolbar">
+        <div class="pro-pills" id="notifPills">
+          <button type="button" class="pro-pill-btn is-active" onclick="setNotifFilter('All')">All</button>
+          <button type="button" class="pro-pill-btn" onclick="setNotifFilter('Urgent')">Urgent</button>
+        </div>
+        <div class="pro-pills">
+          <button type="button" class="pro-action-btn" onclick="toggleAddNotif()">+ Add Notice</button>
+          <button type="button" class="pro-btn-ghost" onclick="resetNotif()">Reset</button>
+        </div>
+      </div>
+
+      <form class="pro-add-box" id="notifAddBox" onsubmit="addNotif(event)">
+        <div class="pro-form-grid">
+          <input type="text" class="pro-input" id="notifTitleInput" placeholder="Notice Title" required>
+          <input type="text" class="pro-input" id="notifDateInput" placeholder="Last Date (e.g. ১০ ডিসেম্বর)" required>
+          <input type="text" class="pro-input" id="notifDescInput" placeholder="Notice details..." style="grid-column: 1 / -1;" required>
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="pro-btn-primary">Publish Notice</button>
+        </div>
+      </form>
+
+      <div class="pro-card-grid" id="notifGrid"></div>
     </div>
   </div>
 
@@ -113,9 +293,7 @@
           <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
         </div>
       </div>
-
       <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p class="footer-credits">
           Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
@@ -129,33 +307,92 @@
 
   <script src="../js/shared-header.js"></script>
   <script>
-    const UNIVERSITY_NOTICES = [
+    const NOTIF_KEY = "cse_rocks_notices_v1";
+    const DEFAULT_NOTIFS = [
       {
+        id: "n-1",
         urgent: true,
-        tag: "🚨 জরুরি নোটিশ • ফর্ম ফিলাপ",
-        deadline: "Last Date: ১০ ডিসেম্বর",
+        tag: "URGENT",
         title: "ফর্ম ফিলাপের জরুরি নোটিশ",
-        body: "ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
-      },
-      {
-        urgent: false,
-        tag: "📌 ACADEMIC",
-        deadline: "1st Semester • CSE 26",
-        title: "DIIT CSE 26th Batch — নিয়মিত ক্লাস ও ল্যাব আপডেট",
-        body: "সকল থিওরি ও ল্যাব ক্লাস (SPL Lab - Room 714, EEC Lab - Room 713) আপডেটেড রুটিন অনুযায়ী পরিচালিত হচ্ছে।"
+        deadline: "Last Date: ১০ ডিসেম্বর",
+        desc: "ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
       }
     ];
 
-    document.getElementById("notifListContainer").innerHTML = UNIVERSITY_NOTICES.map(n => `
-      <div class="notif-card ${n.urgent ? "is-urgent" : ""}">
-        <div class="notif-top">
-          <span class="notif-tag">${n.tag}</span>
-          <span class="notif-deadline">${n.deadline}</span>
+    let notifs = JSON.parse(localStorage.getItem(NOTIF_KEY) || "null") || DEFAULT_NOTIFS;
+    let notifFilter = "All";
+
+    function saveNotifs() {
+      localStorage.setItem(NOTIF_KEY, JSON.stringify(notifs));
+    }
+
+    function renderNotifs() {
+      const list = notifFilter === "Urgent" ? notifs.filter(n => n.urgent) : notifs;
+      document.getElementById("notifGrid").innerHTML = list.map(n => `
+        <div class="pro-feature-card ${n.urgent ? "is-urgent" : ""}">
+          <div>
+            <div class="pro-card-top">
+              <div class="pro-icon-badge">${n.urgent ? "DUE" : "INFO"}</div>
+              <div>
+                <h2 class="pro-card-title">${n.title}</h2>
+                <span class="pro-meta-chip">📅 ${n.deadline}</span>
+              </div>
+            </div>
+            <p class="pro-card-desc" style="margin-top: 12px;">${n.desc}</p>
+          </div>
+          <div style="display:flex; justify-content:flex-end; padding-top:8px; border-top:1px solid #f1f5f9;">
+            <button type="button" class="pro-btn-ghost" onclick="removeNotif('${n.id}')">Remove</button>
+          </div>
         </div>
-        <h3 class="notif-title">${n.title}</h3>
-        <p class="notif-body">${n.body}</p>
-      </div>
-    `).join("");
+      `).join("");
+    }
+
+    function setNotifFilter(f) {
+      notifFilter = f;
+      document.querySelectorAll("#notifPills .pro-pill-btn").forEach(b => {
+        b.classList.toggle("is-active", b.textContent.trim() === f);
+      });
+      renderNotifs();
+    }
+
+    function toggleAddNotif() {
+      document.getElementById("notifAddBox").classList.toggle("is-open");
+    }
+
+    function addNotif(e) {
+      e.preventDefault();
+      const title = document.getElementById("notifTitleInput").value.trim();
+      const deadline = document.getElementById("notifDateInput").value.trim();
+      const desc = document.getElementById("notifDescInput").value.trim();
+      if (!title || !deadline || !desc) return;
+
+      notifs.unshift({
+        id: "n-" + Date.now(),
+        urgent: true,
+        tag: "URGENT",
+        title,
+        deadline,
+        desc
+      });
+      saveNotifs();
+      e.target.reset();
+      document.getElementById("notifAddBox").classList.remove("is-open");
+      renderNotifs();
+    }
+
+    function removeNotif(id) {
+      notifs = notifs.filter(n => n.id !== id);
+      saveNotifs();
+      renderNotifs();
+    }
+
+    function resetNotif() {
+      notifs = [...DEFAULT_NOTIFS];
+      saveNotifs();
+      renderNotifs();
+    }
+
+    renderNotifs();
   </script>
 </body>
 

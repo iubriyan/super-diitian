@@ -4,65 +4,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Directory — Super DIITian</title>
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/home.css">
-  <link rel="stylesheet" href="../css/students.css">
-  <link rel="stylesheet" href="../css/chatbot.css">
+  <title>Student Directory — CSE Rocks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/students.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
 
   <style>
-    .site-header__logo {
-      height: 65px !important;
-      max-height: none !important;
-      width: auto !important;
-      object-fit: contain;
-    }
-
-    .student-directory-banner {
-      background: linear-gradient(135deg, #f8fafc 0%, #fefce8 55%, #eff6ff 100%);
-      border: 1.5px solid #e2e8f0;
-      border-radius: 22px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-    }
-
-    .student-directory-banner__left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .student-directory-banner__icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    .pro-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #451a03 60%, #d97706 145%);
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.22);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
     }
 
-    .student-directory-banner__title {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      font-size: 1.22rem;
+    .pro-hero-banner__eyebrow {
+      font-size: 0.7rem;
       font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin: 0 0 4px 0;
+    }
+
+    .pro-hero-banner__title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .pro-hero-banner__sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #fef3c7;
     }
 
     .directory-header-box {
@@ -83,9 +67,10 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 14px;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
+      font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       font-weight: 500;
       box-sizing: border-box;
@@ -96,17 +81,17 @@
     .directory-search-input:focus {
       outline: none;
       border-color: #d97706;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
     }
 
     .directory-count-badge {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #e2e8f0;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fde68a;
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
@@ -118,36 +103,51 @@
     }
 
     .student-item-card {
+      position: relative;
+      overflow: hidden;
       --card-accent: #d97706;
       --card-soft: #fefce8;
       --card-border: #fef08a;
       background: linear-gradient(165deg, #ffffff 0%, var(--card-soft) 100%);
       border: 1.5px solid var(--card-border);
       border-radius: 20px;
-      padding: 16px 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+
+    .student-item-card::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      transform: rotate(16deg);
+      background: rgba(15, 23, 42, 0.05);
+      pointer-events: none;
     }
 
     .student-item-card:hover {
       transform: translateY(-3px);
       border-color: var(--card-accent);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
     }
 
     .student-tone--amber {
       --card-accent: #d97706;
-      --card-soft: #fefce8;
-      --card-border: #fef08a;
+      --card-soft: #fffbeb;
+      --card-border: #fde68a;
     }
 
     .student-tone--blue {
-      --card-accent: #2563eb;
-      --card-soft: #eff6ff;
+      --card-accent: #0284c7;
+      --card-soft: #f0f7ff;
       --card-border: #dbeafe;
     }
 
@@ -164,24 +164,26 @@
     }
 
     .student-tone--teal {
-      --card-accent: #0891b2;
-      --card-soft: #ecfeff;
-      --card-border: #cffafe;
+      --card-accent: #0d9488;
+      --card-soft: #f0fdfa;
+      --card-border: #ccfbf1;
     }
 
     .student-card-top {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 13px;
     }
 
     .student-avatar-badge {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       background: var(--card-accent);
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -196,17 +198,17 @@
     }
 
     .student-card-name {
-      margin: 0 0 4px 0;
-      font-size: 0.95rem;
-      font-weight: 700;
+      margin: 0 0 5px 0;
+      font-size: 0.96rem;
+      font-weight: 800;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.32;
       word-break: break-word;
     }
 
     .student-card-roll {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--card-accent);
       background: #ffffff;
@@ -216,21 +218,23 @@
     }
 
     .student-card-actions {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: flex-end;
       padding-top: 10px;
-      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
     }
 
     .btn-use-in-cover {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
       background: #ffffff;
       color: #0f172a;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #cbd5e1;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -244,37 +248,24 @@
     }
 
     @media (max-width: 600px) {
-      .student-directory-banner__title {
-        font-size: 1.06rem;
+      .pro-hero-banner__title {
+        font-size: 1.15rem;
       }
     }
   </style>
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="site-header__inner" onclick="window.location.href='../index.html'" style="cursor: pointer;">
-      <img class="site-header__logo" src="../templates/diititan-logo.PNG" alt="Logo">
-    </div>
-  </header>
+  <header class="site-header"></header>
 
   <div class="hub-container">
-    <button type="button" class="hub-back-btn" onclick="window.location.href='../index.html'">&larr; Back to Dashboard</button>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">&larr; Back to Dashboard</a>
 
     <div class="hub-panel">
-      <div class="student-directory-banner">
-        <div class="student-directory-banner__left">
-          <div class="student-directory-banner__icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          <h1 class="student-directory-banner__title">CSE 26th Batch Student Directory</h1>
-        </div>
+      <div class="pro-hero-banner">
+        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Batch Directory</p>
+        <h1 class="pro-hero-banner__title">CSE 26th Batch Student Directory</h1>
+       
       </div>
 
       <div class="directory-header-box">
@@ -289,7 +280,34 @@
     </div>
   </div>
 
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">•</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
   <script src="../js/students.js"></script>
+  <script src="../js/shared-header.js"></script>
   <script>
     const CARD_TONES = [
       "student-tone--amber",
@@ -451,9 +469,6 @@
       loadAllStudents();
     });
   </script>
-  <script src="../js/shared-footer.js"></script>
-<script src="../js/shared-header.js"></script>
-
 </body>
 
 </html>

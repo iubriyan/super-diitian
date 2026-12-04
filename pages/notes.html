@@ -11,92 +11,227 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <style>
-    .notes-filter-row {
+    .pro-hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 65%, #0d9488 145%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .pro-hero-banner__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin: 0 0 4px 0;
+    }
+
+    .pro-hero-banner__title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .pro-hero-banner__sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #ccfbf1;
+    }
+
+    .pro-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pro-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
     }
 
-    .notes-tab-btn {
-      border: 1.5px solid #cbd5e1;
+    .pro-pill-btn {
+      border: 1.5px solid #e2e8f0;
       background: #f8fafc;
-      color: #334155;
-      padding: 7px 15px;
+      color: #475569;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .notes-tab-btn.is-active {
+    .pro-pill-btn.is-active {
       background: #0d9488;
       color: #ffffff;
       border-color: #0d9488;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
     }
 
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
-    }
-
-    .note-card {
+    .pro-search-input {
+      padding: 8px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      min-width: 210px;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+    }
+
+    .pro-action-btn {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pro-add-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
       border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pro-add-box.is-open {
+      display: block;
+    }
+
+    .pro-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .pro-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-input,
+    .pro-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      box-sizing: border-box;
+    }
+
+    .pro-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .pro-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-feature-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid #ccfbf1;
+      border-radius: 20px;
       padding: 18px;
+      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pro-feature-card::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      transform: rotate(16deg);
+      background: rgba(13, 148, 136, 0.11);
+      pointer-events: none;
+    }
+
+    .pro-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
       gap: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
-    .note-sub-chip {
-      display: inline-block;
-      font-size: 0.72rem;
+    .pro-icon-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #f0fdfa;
-      color: #0f766e;
-      border: 1px solid #99f6e4;
-      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      flex-shrink: 0;
     }
 
-    .note-title {
-      margin: 0 0 6px 0;
-      font-size: 0.98rem;
+    .pro-card-title {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
       font-weight: 800;
       color: #0f172a;
     }
 
-    .note-desc {
+    .pro-card-sub {
       margin: 0;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: #475569;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .note-action-link {
-      display: inline-flex;
+    .pro-card-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 9px 14px;
-      border-radius: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .pro-open-btn {
       background: #0d9488;
       color: #ffffff;
-      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
 
-    .note-action-link.is-soon {
-      background: #f1f5f9;
+    .pro-open-btn.is-muted {
+      background: #e2e8f0;
       color: #475569;
-      border: 1px solid #cbd5e1;
       pointer-events: none;
     }
   </style>
@@ -106,12 +241,42 @@
   <header class="site-header"></header>
 
   <div class="hub-container">
-    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Dashboard</a>
 
     <div class="hub-panel">
-      <h2>📝 Notes — Class &amp; Lecture Notes</h2>
-      <div class="notes-filter-row" id="notesFilterRow"></div>
-      <div class="notes-grid" id="notesGridContainer"></div>
+      <div class="pro-hero-banner">
+        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Study Vault</p>
+        <h1 class="pro-hero-banner__title">Class &amp; Lecture Notes</h1>
+        <p class="pro-hero-banner__sub">SPL, EEC, Physics, Calculus ও English-এর প্রয়োজনীয় নোটস ও রিসোর্স</p>
+      </div>
+
+      <div class="pro-toolbar">
+        <div class="pro-pills" id="notesSubjectPills"></div>
+        <div class="pro-pills">
+          <input type="search" class="pro-search-input" id="notesSearch" placeholder="Search topic or subject..." oninput="renderNotes()">
+          <button type="button" class="pro-action-btn" onclick="toggleAddNote()">+ Add Note</button>
+        </div>
+      </div>
+
+      <form class="pro-add-box" id="noteAddBox" onsubmit="addNoteItem(event)">
+        <div class="pro-form-grid">
+          <select class="pro-select" id="noteSubInput">
+            <option value="SPL">SPL</option>
+            <option value="EEC">EEC</option>
+            <option value="Physics">Physics</option>
+            <option value="Calculus">Calculus</option>
+            <option value="English">English</option>
+          </select>
+          <input type="text" class="pro-input" id="noteTitleInput" placeholder="Note Title" required>
+          <input type="text" class="pro-input" id="noteDescInput" placeholder="Short summary / topics covered" required>
+          <input type="url" class="pro-input" id="noteLinkInput" placeholder="Drive / PDF Link (optional)">
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="pro-open-btn">Save Note</button>
+        </div>
+      </form>
+
+      <div class="pro-card-grid" id="notesGrid"></div>
     </div>
   </div>
 
@@ -127,9 +292,7 @@
           <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
         </div>
       </div>
-
       <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p class="footer-credits">
           Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
@@ -143,69 +306,78 @@
 
   <script src="../js/shared-header.js"></script>
   <script>
-    const CLASS_NOTES_DATA = [
-      {
-        subject: "SPL",
-        title: "Structured Programming Language (C) — Chapter 1–4 & Board Solutions",
-        desc: "Variables, Data Types, Loops, Arrays, Functions ও বিগত ৫ বছরের বোর্ড প্রশ্নের নোট।",
-        link: ""
-      },
-      {
-        subject: "EEC",
-        title: "Electrical & Electronic Circuit — Theory & Diode Lab Notes",
-        desc: "Ohm's Law, KVL/KCL, Nodal Analysis ও Determination of Characteristic Curve of a Diode নোট।",
-        link: ""
-      },
-      {
-        subject: "Physics",
-        title: "Physics — Waves, Optics & Suggestion Notes",
-        desc: "ক্লাস লেকচার, প্রেজেন্টেশন টপিক ও সাজেশনভিত্তিক নোট।",
-        link: ""
-      },
-      {
-        subject: "Calculus",
-        title: "Differential & Integral Calculus — Formula & Solution Sheet",
-        desc: "লিমিট, ডিফারেন্সিয়েশন ও ইন্টিগ্রেশনের প্রয়োজনীয় সূত্র ও উদাহরণ নোট।",
-        link: ""
-      },
-      {
-        subject: "English",
-        title: "English — Grammar, Paragraph & Last 10 Years Q2–Q3 Notes",
-        desc: "বিগত ১০ বছরের ২ ও ৩ নং প্রশ্ন এবং প্রেজেন্টেশন প্রস্তুতির নোট।",
-        link: ""
-      }
+    const NOTES_KEY = "cse_rocks_notes_v1";
+    const DEFAULT_NOTES = [
+      { id: "nt-1", subject: "SPL", title: "C Programming & Board Q1–Q4 Notes", desc: "Loops, Arrays, Pointers, Functions ও গত ৫ বছরের বোর্ড প্রশ্ন নোট।", link: "" },
+      { id: "nt-2", subject: "EEC", title: "Circuit Laws & Diode Curve Notes", desc: "KVL/KCL, Nodal Analysis এবং Diode Characteristic Curve নোট।", link: "" },
+      { id: "nt-3", subject: "Physics", title: "Waves, Optics & Suggestion Notes", desc: "প্রেজেন্টেশন ও সাজেশনভিত্তিক গুরুত্বপূর্ণ নোট।", link: "" },
+      { id: "nt-4", subject: "Calculus", title: "Differential & Integral Calculus Notes", desc: "অবকলন ও সমাকলনের সূত্র ও প্র্যাকটিস নোট।", link: "" },
+      { id: "nt-5", subject: "English", title: "English Grammar & Last 10 Yrs Q2–Q3", desc: "প্রেজেন্টেশন ও বিগত ১০ বছরের ২ ও ৩ নং প্রশ্নের নোট।", link: "" }
     ];
 
-    const SUBJECT_TABS = ["All", "SPL", "EEC", "Physics", "Calculus", "English"];
-    let activeSubjectTab = "All";
+    const SUB_LIST = ["All", "SPL", "EEC", "Physics", "Calculus", "English"];
+    let notesArr = JSON.parse(localStorage.getItem(NOTES_KEY) || "null") || DEFAULT_NOTES;
+    let activeSub = "All";
+
+    function saveNotes() {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notesArr));
+    }
 
     function renderNotes() {
-      document.getElementById("notesFilterRow").innerHTML = SUBJECT_TABS.map(sub => `
-        <button type="button" class="notes-tab-btn ${activeSubjectTab === sub ? "is-active" : ""}"
-          onclick="filterNotes('${sub}')">${sub}</button>
+      document.getElementById("notesSubjectPills").innerHTML = SUB_LIST.map(s => `
+        <button type="button" class="pro-pill-btn ${activeSub === s ? "is-active" : ""}" onclick="pickSub('${s}')">${s}</button>
       `).join("");
 
-      const filtered = activeSubjectTab === "All"
-        ? CLASS_NOTES_DATA
-        : CLASS_NOTES_DATA.filter(n => n.subject === activeSubjectTab);
+      const q = (document.getElementById("notesSearch").value || "").toLowerCase().trim();
+      const filtered = notesArr.filter(n => {
+        const matchSub = activeSub === "All" || n.subject === activeSub;
+        const matchQ = !q || n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q) || n.subject.toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
 
-      document.getElementById("notesGridContainer").innerHTML = filtered.map(n => `
-        <div class="note-card">
+      document.getElementById("notesGrid").innerHTML = filtered.map(n => `
+        <div class="pro-feature-card">
           <div>
-            <span class="note-sub-chip">${n.subject}</span>
-            <h3 class="note-title">${n.title}</h3>
-            <p class="note-desc">${n.desc}</p>
+            <div class="pro-card-top">
+              <div class="pro-icon-badge">${n.subject}</div>
+              <div>
+                <h2 class="pro-card-title">${n.title}</h2>
+                <p class="pro-card-sub">${n.desc}</p>
+              </div>
+            </div>
           </div>
-          ${n.link
-            ? `<a href="${n.link}" target="_blank" rel="noopener" class="note-action-link">Open Note PDF ↗</a>`
-            : `<span class="note-action-link is-soon">PDF Uploading Soon</span>`
-          }
+          <div class="pro-card-footer">
+            <span style="font-size:0.75rem; font-weight:700; color:#0f766e;">● ${n.link ? "Ready" : "Coming Soon"}</span>
+            ${n.link
+              ? `<a href="${n.link}" target="_blank" rel="noopener" class="pro-open-btn">Open →</a>`
+              : `<span class="pro-open-btn is-muted">Soon</span>`
+            }
+          </div>
         </div>
       `).join("");
     }
 
-    function filterNotes(sub) {
-      activeSubjectTab = sub;
+    function pickSub(s) {
+      activeSub = s;
+      renderNotes();
+    }
+
+    function toggleAddNote() {
+      document.getElementById("noteAddBox").classList.toggle("is-open");
+    }
+
+    function addNoteItem(e) {
+      e.preventDefault();
+      const subject = document.getElementById("noteSubInput").value;
+      const title = document.getElementById("noteTitleInput").value.trim();
+      const desc = document.getElementById("noteDescInput").value.trim();
+      const link = document.getElementById("noteLinkInput").value.trim();
+      if (!title || !desc) return;
+
+      notesArr.unshift({ id: "nt-" + Date.now(), subject, title, desc, link });
+      saveNotes();
+      e.target.reset();
+      document.getElementById("noteAddBox").classList.remove("is-open");
       renderNotes();
     }
 

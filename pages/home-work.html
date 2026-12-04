@@ -11,110 +11,269 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/home.css">
   <style>
-    .hw-filter-bar {
+    .pro-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #1d4ed8 140%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .pro-hero-banner__eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin: 0 0 4px 0;
+    }
+
+    .pro-hero-banner__title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .pro-hero-banner__sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .pro-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pro-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
     }
 
-    .hw-filter-btn {
-      border: 1.5px solid #cbd5e1;
+    .pro-pill-btn {
+      border: 1.5px solid #e2e8f0;
       background: #f8fafc;
-      color: #334155;
-      padding: 7px 15px;
+      color: #475569;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .hw-filter-btn.is-active {
+    .pro-pill-btn.is-active {
       background: #4f46e5;
       color: #ffffff;
       border-color: #4f46e5;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
     }
 
-    .hw-list {
+    .pro-action-btn {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pro-action-btn:hover {
+      background: #0284c7;
+    }
+
+    .pro-add-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pro-add-box.is-open {
+      display: block;
+    }
+
+    .pro-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .pro-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-input,
+    .pro-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    .pro-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .pro-card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pro-feature-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(16, 36, 56, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .hw-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
-    .hw-card.is-urgent {
-      background: linear-gradient(135deg, #fff1f2 0%, #fff8f8 100%);
-      border-color: #fda4af;
+    .pro-feature-card::before {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      transform: rotate(16deg);
+      background: rgba(79, 70, 229, 0.08);
+      pointer-events: none;
     }
 
-    .hw-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #eef2ff;
-      color: #4338ca;
-      margin-bottom: 6px;
+    .pro-feature-card.is-urgent {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
     }
 
-    .hw-title {
-      margin: 0 0 5px 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.4;
+    .pro-feature-card.is-done {
+      opacity: 0.72;
+      background: #f8fafc;
     }
 
-    .hw-meta {
-      margin: 0;
-      font-size: 0.83rem;
-      color: #475569;
-      line-height: 1.5;
+    .pro-card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .hw-countdown {
-      min-width: 128px;
-      text-align: center;
-      padding: 10px 12px;
+    .pro-icon-badge {
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
       flex-shrink: 0;
     }
 
-    .hw-card.is-urgent .hw-countdown {
-      background: #ffe4e6;
-      border-color: #fda4af;
-      color: #be123c;
+    .pro-feature-card.is-urgent .pro-icon-badge {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
     }
 
-    @media (max-width: 560px) {
-      .hw-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    .pro-card-title {
+      margin: 0 0 4px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
 
-      .hw-countdown {
-        width: 100%;
-        box-sizing: border-box;
-      }
+    .pro-card-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .pro-meta-chip {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .pro-feature-card.is-urgent .pro-meta-chip {
+      color: #be123c;
+      background: #ffe4e6;
+      border-color: #fda4af;
+    }
+
+    .pro-card-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .pro-btn-primary {
+      border: none;
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pro-btn-ghost {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -123,19 +282,46 @@
   <header class="site-header"></header>
 
   <div class="hub-container">
-    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Dashboard</a>
 
     <div class="hub-panel">
-      <h2>📌 Home Work — Presentation, Assignment &amp; Lab Report</h2>
-
-      <div class="hw-filter-bar" id="hwFilterBar">
-        <button type="button" class="hw-filter-btn is-active" onclick="setHwFilter('All')">All</button>
-        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Presentation')">Presentation</button>
-        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Assignment')">Assignment</button>
-        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Lab Report')">Lab Report</button>
+      <div class="pro-hero-banner">
+        <p class="pro-hero-banner__eyebrow">DIIT CSE 26th Batch • Task Tracker</p>
+        <h1 class="pro-hero-banner__title">Home Work &amp; Deadlines</h1>
+        <p class="pro-hero-banner__sub">Presentation, Assignment ও EEC Lab Report — ডেট ও লাইভ কাউন্টডাউন সহ</p>
       </div>
 
-      <div class="hw-list" id="hwListContainer"></div>
+      <div class="pro-toolbar">
+        <div class="pro-pills" id="hwFilterPills">
+          <button type="button" class="pro-pill-btn is-active" onclick="setHwFilter('All')">All</button>
+          <button type="button" class="pro-pill-btn" onclick="setHwFilter('Presentation')">Presentation</button>
+          <button type="button" class="pro-pill-btn" onclick="setHwFilter('Assignment')">Assignment</button>
+          <button type="button" class="pro-pill-btn" onclick="setHwFilter('Lab Report')">Lab Report</button>
+        </div>
+
+        <div class="pro-pills">
+          <button type="button" class="pro-action-btn" onclick="toggleAddHwBox()">+ Add Task</button>
+          <button type="button" class="pro-btn-ghost" onclick="resetHwDefaults()">Reset</button>
+        </div>
+      </div>
+
+      <form class="pro-add-box" id="hwAddBox" onsubmit="addHomeWorkTask(event)">
+        <div class="pro-form-grid">
+          <select class="pro-select" id="hwTypeInput">
+            <option value="Assignment">Assignment</option>
+            <option value="Presentation">Presentation</option>
+            <option value="Lab Report">Lab Report</option>
+          </select>
+          <input type="text" class="pro-input" id="hwSubjectInput" placeholder="Subject (e.g. SPL, EEC, Physics)" required>
+          <input type="text" class="pro-input" id="hwTitleInput" placeholder="Topic / Task details" required>
+          <input type="date" class="pro-input" id="hwDateInput" value="2026-12-10" required>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="submit" class="pro-btn-primary">Save Task</button>
+        </div>
+      </form>
+
+      <div class="pro-card-grid" id="hwGrid"></div>
     </div>
   </div>
 
@@ -151,9 +337,7 @@
           <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
         </div>
       </div>
-
       <div class="footer-divider"></div>
-
       <div class="footer-bottom">
         <p class="footer-credits">
           Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
@@ -167,95 +351,164 @@
 
   <script src="../js/shared-header.js"></script>
   <script>
-    const HOMEWORK_ITEMS = [
+    const HW_STORAGE_KEY = "cse_rocks_homework_v1";
+    const DEFAULT_HW = [
       {
-        type: "Assignment",
-        subject: "SPL",
-        title: "SPL Assignment — Chapter 1, 2, 3, 4 — Last 5 years all board question",
-        dateText: "8.12.26",
-        dueISO: "2026-12-08T23:59:59"
-      },
-      {
-        type: "Lab Report",
-        subject: "EEC",
-        title: "EEC Lab Report — Determination of Characteristic Curve of a Diode",
-        dateText: "8.12.26",
-        dueISO: "2026-12-08T23:59:59"
-      },
-      {
+        id: "hw-1",
         type: "Presentation",
         subject: "English & Physics",
-        title: "Presentation — Subjects: English & Physics",
-        dateText: "9.12.26",
-        dueISO: "2026-12-09T23:59:59"
+        title: "Presentation — English & Physics",
+        dateLabel: "9.12.26",
+        dueISO: "2026-12-09T23:59:59",
+        done: false
       },
       {
+        id: "hw-2",
         type: "Assignment",
-        subject: "Physics",
-        title: "Physics Assignment — Suggestion Question",
-        dateText: "15.12.2026",
-        dueISO: "2026-12-15T23:59:59"
+        subject: "SPL",
+        title: "SPL Assignment — Chapter 1, 2, 3, 4 (Last 5 years all board question)",
+        dateLabel: "8.12.26",
+        dueISO: "2026-12-08T23:59:59",
+        done: false
       },
       {
+        id: "hw-3",
         type: "Assignment",
         subject: "English",
         title: "English Assignment — 2 & 3 No question of last 10 years",
-        dateText: "23.12.26",
-        dueISO: "2026-12-23T23:59:59"
+        dateLabel: "23.12.26",
+        dueISO: "2026-12-23T23:59:59",
+        done: false
+      },
+      {
+        id: "hw-4",
+        type: "Assignment",
+        subject: "Physics",
+        title: "Physics Assignment — Suggestion Question",
+        dateLabel: "15.12.2026",
+        dueISO: "2026-12-15T23:59:59",
+        done: false
+      },
+      {
+        id: "hw-5",
+        type: "Lab Report",
+        subject: "EEC",
+        title: "EEC Lab Report — Determination of Characteristic Curve of a Diode",
+        dateLabel: "8.12.26",
+        dueISO: "2026-12-08T23:59:59",
+        done: false
       }
     ];
 
-    let activeHwFilter = "All";
+    let hwList = JSON.parse(localStorage.getItem(HW_STORAGE_KEY) || "null") || DEFAULT_HW;
+    let hwFilter = "All";
 
-    function getLiveCountdown(isoStr) {
-      const diffMs = new Date(isoStr).getTime() - Date.now();
-      if (diffMs <= 0) {
-        return { label: "Deadline Passed", urgent: true };
-      }
-      const totalMins = Math.floor(diffMs / 60000);
-      const days = Math.floor(totalMins / (60 * 24));
-      const hours = Math.floor((totalMins % (60 * 24)) / 60);
-      const mins = totalMins % 60;
-
-      if (days > 0) {
-        return { label: `${days}d ${hours}h ${mins}m left`, urgent: days <= 4 };
-      }
-      return { label: `${hours}h ${mins}m left`, urgent: true };
+    function saveHw() {
+      localStorage.setItem(HW_STORAGE_KEY, JSON.stringify(hwList));
     }
 
-    function renderHomeWorks() {
-      const container = document.getElementById("hwListContainer");
-      if (!container) return;
+    function calcCountdown(iso) {
+      const diff = new Date(iso).getTime() - Date.now();
+      if (diff <= 0) return { text: "Deadline Passed", urgent: true };
+      const minsTotal = Math.floor(diff / 60000);
+      const d = Math.floor(minsTotal / 1440);
+      const h = Math.floor((minsTotal % 1440) / 60);
+      const m = minsTotal % 60;
+      if (d > 0) return { text: `${d}d ${h}h ${m}m left`, urgent: d <= 4 };
+      return { text: `${h}h ${m}m left`, urgent: true };
+    }
 
-      const filtered = activeHwFilter === "All"
-        ? HOMEWORK_ITEMS
-        : HOMEWORK_ITEMS.filter(item => item.type === activeHwFilter);
+    function renderHw() {
+      const grid = document.getElementById("hwGrid");
+      const items = hwFilter === "All" ? hwList : hwList.filter(x => x.type === hwFilter);
 
-      container.innerHTML = filtered.map(item => {
-        const cd = getLiveCountdown(item.dueISO);
+      grid.innerHTML = items.map(item => {
+        const cd = calcCountdown(item.dueISO);
+        const shortTag = item.type === "Presentation" ? "PRE" : item.type === "Lab Report" ? "LAB" : "ASN";
         return `
-          <div class="hw-card ${cd.urgent ? "is-urgent" : ""}">
+          <div class="pro-feature-card ${cd.urgent && !item.done ? "is-urgent" : ""} ${item.done ? "is-done" : ""}">
             <div>
-              <span class="hw-badge">📌 ${item.type} • ${item.subject}</span>
-              <h3 class="hw-title">${item.title}</h3>
-              <p class="hw-meta"><strong>Date:</strong> ${item.dateText}</p>
+              <div class="pro-card-top">
+                <div class="pro-icon-badge">${shortTag}</div>
+                <div>
+                  <h2 class="pro-card-title">${item.title}</h2>
+                  <p class="pro-card-sub">${item.type} • ${item.subject} • Date: ${item.dateLabel}</p>
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <span class="pro-meta-chip">⏳ ${item.done ? "Completed" : cd.text}</span>
+              </div>
             </div>
-            <div class="hw-countdown">⏳ ${cd.label}</div>
+
+            <div class="pro-card-footer">
+              <button type="button" class="pro-btn-primary" onclick="toggleDone('${item.id}')">
+                ${item.done ? "Undo Done" : "Mark Done"}
+              </button>
+              <button type="button" class="pro-btn-ghost" onclick="deleteHw('${item.id}')">Remove</button>
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    function setHwFilter(filterName) {
-      activeHwFilter = filterName;
-      document.querySelectorAll(".hw-filter-btn").forEach(btn => {
-        btn.classList.toggle("is-active", btn.textContent.trim() === filterName);
+    function setHwFilter(f) {
+      hwFilter = f;
+      document.querySelectorAll("#hwFilterPills .pro-pill-btn").forEach(b => {
+        b.classList.toggle("is-active", b.textContent.trim() === f);
       });
-      renderHomeWorks();
+      renderHw();
     }
 
-    renderHomeWorks();
-    setInterval(renderHomeWorks, 30000);
+    function toggleAddHwBox() {
+      document.getElementById("hwAddBox").classList.toggle("is-open");
+    }
+
+    function addHomeWorkTask(e) {
+      e.preventDefault();
+      const type = document.getElementById("hwTypeInput").value;
+      const subject = document.getElementById("hwSubjectInput").value.trim();
+      const title = document.getElementById("hwTitleInput").value.trim();
+      const dateVal = document.getElementById("hwDateInput").value;
+      if (!subject || !title || !dateVal) return;
+
+      const parts = dateVal.split("-");
+      const formatted = `${parseInt(parts[2], 10)}.${parseInt(parts[1], 10)}.${parts[0].slice(-2)}`;
+
+      hwList.unshift({
+        id: "hw-" + Date.now(),
+        type,
+        subject,
+        title: `${subject} — ${title}`,
+        dateLabel: formatted,
+        dueISO: `${dateVal}T23:59:59`,
+        done: false
+      });
+      saveHw();
+      e.target.reset();
+      document.getElementById("hwAddBox").classList.remove("is-open");
+      renderHw();
+    }
+
+    function toggleDone(id) {
+      hwList = hwList.map(x => x.id === id ? { ...x, done: !x.done } : x);
+      saveHw();
+      renderHw();
+    }
+
+    function deleteHw(id) {
+      hwList = hwList.filter(x => x.id !== id);
+      saveHw();
+      renderHw();
+    }
+
+    function resetHwDefaults() {
+      hwList = [...DEFAULT_HW];
+      saveHw();
+      renderHw();
+    }
+
+    renderHw();
+    setInterval(renderHw, 30000);
   </script>
 </body>
 
