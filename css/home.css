@@ -659,6 +659,54 @@
   color: #ffffff;
 }
 
+.card--indigo {
+  border-color: #c7d2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+}
+.card--indigo::before {
+  background: rgba(79, 70, 229, 0.13);
+}
+.card--indigo .hub-card__icon {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+}
+
+.card--rose {
+  border-color: #fecdd3;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+}
+.card--rose::before {
+  background: rgba(225, 29, 72, 0.12);
+}
+.card--rose .hub-card__icon {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+}
+
+.card--teal {
+  border-color: #99f6e4;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+}
+.card--teal::before {
+  background: rgba(13, 148, 136, 0.13);
+}
+.card--teal .hub-card__icon {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
+}
+
+.card--amber {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+}
+.card--amber::before {
+  background: rgba(217, 119, 6, 0.14);
+}
+.card--amber .hub-card__icon {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+}
+
 /* Cute Soft Hype Glow for Popular Cards */
 .hub-card.is-cute-hot {
   animation: sdCuteSoftGlow 3s ease-in-out infinite;

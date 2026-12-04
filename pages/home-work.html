@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Work — CSE Rocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    .hw-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hw-filter-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hw-filter-btn.is-active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .hw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hw-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .hw-card.is-urgent {
+      background: linear-gradient(135deg, #fff1f2 0%, #fff8f8 100%);
+      border-color: #fda4af;
+    }
+
+    .hw-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      margin-bottom: 6px;
+    }
+
+    .hw-title {
+      margin: 0 0 5px 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .hw-meta {
+      margin: 0;
+      font-size: 0.83rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .hw-countdown {
+      min-width: 128px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.83rem;
+      flex-shrink: 0;
+    }
+
+    .hw-card.is-urgent .hw-countdown {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+
+    @media (max-width: 560px) {
+      .hw-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hw-countdown {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header"></header>
+
+  <div class="hub-container">
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+
+    <div class="hub-panel">
+      <h2>📌 Home Work — Presentation, Assignment &amp; Lab Report</h2>
+
+      <div class="hw-filter-bar" id="hwFilterBar">
+        <button type="button" class="hw-filter-btn is-active" onclick="setHwFilter('All')">All</button>
+        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Presentation')">Presentation</button>
+        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Assignment')">Assignment</button>
+        <button type="button" class="hw-filter-btn" onclick="setHwFilter('Lab Report')">Lab Report</button>
+      </div>
+
+      <div class="hw-list" id="hwListContainer"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">•</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/shared-header.js"></script>
+  <script>
+    const HOMEWORK_ITEMS = [
+      {
+        type: "Assignment",
+        subject: "SPL",
+        title: "SPL Assignment — Chapter 1, 2, 3, 4 — Last 5 years all board question",
+        dateText: "8.12.26",
+        dueISO: "2026-12-08T23:59:59"
+      },
+      {
+        type: "Lab Report",
+        subject: "EEC",
+        title: "EEC Lab Report — Determination of Characteristic Curve of a Diode",
+        dateText: "8.12.26",
+        dueISO: "2026-12-08T23:59:59"
+      },
+      {
+        type: "Presentation",
+        subject: "English & Physics",
+        title: "Presentation — Subjects: English & Physics",
+        dateText: "9.12.26",
+        dueISO: "2026-12-09T23:59:59"
+      },
+      {
+        type: "Assignment",
+        subject: "Physics",
+        title: "Physics Assignment — Suggestion Question",
+        dateText: "15.12.2026",
+        dueISO: "2026-12-15T23:59:59"
+      },
+      {
+        type: "Assignment",
+        subject: "English",
+        title: "English Assignment — 2 & 3 No question of last 10 years",
+        dateText: "23.12.26",
+        dueISO: "2026-12-23T23:59:59"
+      }
+    ];
+
+    let activeHwFilter = "All";
+
+    function getLiveCountdown(isoStr) {
+      const diffMs = new Date(isoStr).getTime() - Date.now();
+      if (diffMs <= 0) {
+        return { label: "Deadline Passed", urgent: true };
+      }
+      const totalMins = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMins / (60 * 24));
+      const hours = Math.floor((totalMins % (60 * 24)) / 60);
+      const mins = totalMins % 60;
+
+      if (days > 0) {
+        return { label: `${days}d ${hours}h ${mins}m left`, urgent: days <= 4 };
+      }
+      return { label: `${hours}h ${mins}m left`, urgent: true };
+    }
+
+    function renderHomeWorks() {
+      const container = document.getElementById("hwListContainer");
+      if (!container) return;
+
+      const filtered = activeHwFilter === "All"
+        ? HOMEWORK_ITEMS
+        : HOMEWORK_ITEMS.filter(item => item.type === activeHwFilter);
+
+      container.innerHTML = filtered.map(item => {
+        const cd = getLiveCountdown(item.dueISO);
+        return `
+          <div class="hw-card ${cd.urgent ? "is-urgent" : ""}">
+            <div>
+              <span class="hw-badge">📌 ${item.type} • ${item.subject}</span>
+              <h3 class="hw-title">${item.title}</h3>
+              <p class="hw-meta"><strong>Date:</strong> ${item.dateText}</p>
+            </div>
+            <div class="hw-countdown">⏳ ${cd.label}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setHwFilter(filterName) {
+      activeHwFilter = filterName;
+      document.querySelectorAll(".hw-filter-btn").forEach(btn => {
+        btn.classList.toggle("is-active", btn.textContent.trim() === filterName);
+      });
+      renderHomeWorks();
+    }
+
+    renderHomeWorks();
+    setInterval(renderHomeWorks, 30000);
+  </script>
+</body>
+
+</html>

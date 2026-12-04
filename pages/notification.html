@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification — CSE Rocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .notif-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .notif-card.is-urgent {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border-color: #fda4af;
+    }
+
+    .notif-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .notif-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .notif-card.is-urgent .notif-tag {
+      background: #be123c;
+      color: #ffffff;
+    }
+
+    .notif-deadline {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #be123c;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #fecdd3;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .notif-card:not(.is-urgent) .notif-deadline {
+      color: #475569;
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .notif-title {
+      margin: 0 0 6px 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .notif-card.is-urgent .notif-title {
+      color: #9f1239;
+    }
+
+    .notif-body {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header"></header>
+
+  <div class="hub-container">
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+
+    <div class="hub-panel">
+      <h2>🔔 Notification — University Notices &amp; Deadlines</h2>
+      <div class="notif-list" id="notifListContainer"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">•</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/shared-header.js"></script>
+  <script>
+    const UNIVERSITY_NOTICES = [
+      {
+        urgent: true,
+        tag: "🚨 জরুরি নোটিশ • ফর্ম ফিলাপ",
+        deadline: "Last Date: ১০ ডিসেম্বর",
+        title: "ফর্ম ফিলাপের জরুরি নোটিশ",
+        body: "ফর্ম ফিলাপের লাস্ট ডেট ১০ ডিসেম্বর। ফর্ম ফিলাপের জন্য ৬ তলার ডকুমেন্টস থেকে ফরম সংগ্রহ করতে হবে।"
+      },
+      {
+        urgent: false,
+        tag: "📌 ACADEMIC",
+        deadline: "1st Semester • CSE 26",
+        title: "DIIT CSE 26th Batch — নিয়মিত ক্লাস ও ল্যাব আপডেট",
+        body: "সকল থিওরি ও ল্যাব ক্লাস (SPL Lab - Room 714, EEC Lab - Room 713) আপডেটেড রুটিন অনুযায়ী পরিচালিত হচ্ছে।"
+      }
+    ];
+
+    document.getElementById("notifListContainer").innerHTML = UNIVERSITY_NOTICES.map(n => `
+      <div class="notif-card ${n.urgent ? "is-urgent" : ""}">
+        <div class="notif-top">
+          <span class="notif-tag">${n.tag}</span>
+          <span class="notif-deadline">${n.deadline}</span>
+        </div>
+        <h3 class="notif-title">${n.title}</h3>
+        <p class="notif-body">${n.body}</p>
+      </div>
+    `).join("");
+  </script>
+</body>
+
+</html>

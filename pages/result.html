@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result — CSE Rocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    .res-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .res-tab-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .res-tab-btn.is-active {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.24);
+    }
+
+    .res-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+
+    .res-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .res-table th,
+    .res-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .res-table th {
+      background: #fffbeb;
+      color: #92400e;
+      font-weight: 800;
+    }
+
+    .res-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .nu-portal-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      margin-top: 16px;
+    }
+
+    .nu-portal-btn {
+      background: #d97706;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header"></header>
+
+  <div class="hub-container">
+    <a href="../index.html" class="hub-back-btn" style="text-decoration: none;">← Back to Home</a>
+
+    <div class="hub-panel">
+      <h2>🎓 Result — DIIT Exam &amp; NU Exam Results</h2>
+
+      <div class="res-tabs">
+        <button type="button" class="res-tab-btn is-active" id="tabDiitBtn" onclick="switchResultTab('diit')">
+          DIIT Exam Result
+        </button>
+        <button type="button" class="res-tab-btn" id="tabNuBtn" onclick="switchResultTab('nu')">
+          NU Exam Result
+        </button>
+      </div>
+
+      <div class="res-box" id="resultContentBox"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__card">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-badge">🚀 Built for DIITians</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.facebook.com/share/1C4VXsD7J7/" target="_blank" rel="noopener"><strong>Say Hello 👋</strong></a>
+          <span class="link-divider">•</span>
+          <a href="https://diit.edu.bd" target="_blank" rel="noopener">DIIT Official Website</a>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-credits">
+          Brain: <a href="https://www.facebook.com/riyan.iftekhar" target="_blank" rel="noopener noreferrer"><strong>Riyan</strong></a>
+          <span class="credit-divider">|</span>
+          Backup Brain: <strong>Al Mama</strong>
+        </p>
+        <p class="footer-copy">&copy; 2026 CSE Rocks. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/shared-header.js"></script>
+  <script>
+    const DIIT_RESULTS = [
+      {
+        exam: "1st Semester Class Test / Quiz",
+        course: "SPL, EEC, Physics, Calculus, English",
+        status: "Pending",
+        remarks: "শিক্ষকদের নম্বর প্রকাশের পর এখানে যুক্ত হবে"
+      },
+      {
+        exam: "1st Semester Lab Assessment",
+        course: "SPL Lab & EEC Lab",
+        status: "Upcoming",
+        remarks: "ল্যাব রিপোর্ট ও ভাইভা শেষে প্রকাশিত হবে"
+      }
+    ];
+
+    const NU_RESULTS = [
+      {
+        exam: "B.Sc. (Hons.) in CSE — 1st Year 1st Semester",
+        session: "26th Batch",
+        status: "Not Published Yet",
+        remarks: "ফর্ম ফিলাপ ও ফাইনাল পরীক্ষার পর NU ওয়েবসাইটে প্রকাশিত হবে"
+      }
+    ];
+
+    function switchResultTab(tab) {
+      document.getElementById("tabDiitBtn").classList.toggle("is-active", tab === "diit");
+      document.getElementById("tabNuBtn").classList.toggle("is-active", tab === "nu");
+
+      const box = document.getElementById("resultContentBox");
+      if (tab === "diit") {
+        box.innerHTML = `
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Exam Name</th>
+                <th>Courses</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${DIIT_RESULTS.map(r => `
+                <tr>
+                  <td><strong>${r.exam}</strong></td>
+                  <td>${r.course}</td>
+                  <td><span class="res-pill">${r.status}</span></td>
+                  <td>${r.remarks}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } else {
+        box.innerHTML = `
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Program / Semester</th>
+                <th>Batch</th>
+                <th>Status</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${NU_RESULTS.map(r => `
+                <tr>
+                  <td><strong>${r.exam}</strong></td>
+                  <td>${r.session}</td>
+                  <td><span class="res-pill">${r.status}</span></td>
+                  <td>${r.remarks}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div class="nu-portal-card">
+            <div>
+              <strong>National University Official Result Server</strong>
+              <p style="margin: 4px 0 0; font-size: 0.82rem; color: #475569;">রোল ও রেজিস্ট্রেশন নম্বর দিয়ে সরাসরি NU রেজাল্ট দেখতে নিচের বাটনে ক্লিক করো।</p>
+            </div>
+            <a href="http://results.nu.ac.bd/" target="_blank" rel="noopener" class="nu-portal-btn">Check NU Result ↗</a>
+          </div>
+        `;
+      }
+    }
+
+    switchResultTab("diit");
+  </script>
+</body>
+
+</html>
